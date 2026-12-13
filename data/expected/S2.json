@@ -1,0 +1,219 @@
+{
+  "ontology": {
+    "version": "1.0.1",
+    "description": "Baseline company services and destinations.",
+    "entities": {
+      "Company": {
+        "schema_version": "1.0.0",
+        "properties": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "nullable": false
+          },
+          "description": {
+            "type": "string",
+            "required": false,
+            "nullable": true
+          }
+        }
+      },
+      "Service": {
+        "schema_version": "1.0.0",
+        "properties": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "nullable": false
+          },
+          "description": {
+            "type": "string",
+            "required": false,
+            "nullable": true
+          }
+        }
+      },
+      "Destination": {
+        "schema_version": "1.0.0",
+        "properties": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "nullable": false
+          },
+          "description": {
+            "type": "string",
+            "required": false,
+            "nullable": true
+          }
+        }
+      }
+    },
+    "relationships": {
+      "OFFERS": {
+        "schema_version": "1.0.0",
+        "source": "Company",
+        "target": "Service",
+        "description": "Company offers service.",
+        "properties": {
+          "confirmed": {
+            "type": "boolean",
+            "required": true,
+            "nullable": false
+          }
+        }
+      },
+      "VISITS": {
+        "schema_version": "1.0.0",
+        "source": "Service",
+        "target": "Destination",
+        "description": "The service itinerary includes the destination; this does not assert permanent presence.",
+        "properties": {
+          "confirmed": {
+            "type": "boolean",
+            "required": true,
+            "nullable": false
+          }
+        }
+      }
+    },
+    "dependencies": [
+      {
+        "entity_type": "Service",
+        "incoming": "OFFERS",
+        "minimum": 1
+      }
+    ]
+  },
+  "data": {
+    "sources": [
+      "company-overview",
+      "lunar-itinerary"
+    ],
+    "entities": [
+      {
+        "id": "galaxium",
+        "type": "Company",
+        "properties": {
+          "name": "Galaxium Travels"
+        },
+        "owners": [
+          "company-overview"
+        ]
+      },
+      {
+        "id": "lunar-excursions",
+        "type": "Service",
+        "properties": {
+          "name": "Lunar Excursions"
+        },
+        "owners": [
+          "company-overview",
+          "lunar-itinerary"
+        ]
+      },
+      {
+        "id": "lunar-photography-tours",
+        "type": "Service",
+        "properties": {
+          "name": "Lunar Photography Tours"
+        },
+        "owners": [
+          "company-overview"
+        ]
+      },
+      {
+        "id": "moon",
+        "type": "Destination",
+        "properties": {
+          "name": "Moon"
+        },
+        "owners": [
+          "lunar-itinerary"
+        ]
+      },
+      {
+        "id": "orbital-flights",
+        "type": "Service",
+        "properties": {
+          "name": "Orbital Flights"
+        },
+        "owners": [
+          "company-overview"
+        ]
+      },
+      {
+        "id": "space-hotel-stays",
+        "type": "Service",
+        "properties": {
+          "name": "Space Hotel Stays"
+        },
+        "owners": [
+          "company-overview"
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "id": "company-overview:galaxium:OFFERS:lunar-excursions",
+        "type": "OFFERS",
+        "source": "galaxium",
+        "target": "lunar-excursions",
+        "properties": {
+          "confirmed": true
+        },
+        "owners": [
+          "company-overview"
+        ]
+      },
+      {
+        "id": "company-overview:galaxium:OFFERS:lunar-photography-tours",
+        "type": "OFFERS",
+        "source": "galaxium",
+        "target": "lunar-photography-tours",
+        "properties": {
+          "confirmed": true
+        },
+        "owners": [
+          "company-overview"
+        ]
+      },
+      {
+        "id": "company-overview:galaxium:OFFERS:orbital-flights",
+        "type": "OFFERS",
+        "source": "galaxium",
+        "target": "orbital-flights",
+        "properties": {
+          "confirmed": true
+        },
+        "owners": [
+          "company-overview"
+        ]
+      },
+      {
+        "id": "company-overview:galaxium:OFFERS:space-hotel-stays",
+        "type": "OFFERS",
+        "source": "galaxium",
+        "target": "space-hotel-stays",
+        "properties": {
+          "confirmed": true
+        },
+        "owners": [
+          "company-overview"
+        ]
+      },
+      {
+        "id": "lunar-itinerary:lunar-excursions:VISITS:moon",
+        "type": "VISITS",
+        "source": "lunar-excursions",
+        "target": "moon",
+        "properties": {
+          "confirmed": true
+        },
+        "owners": [
+          "lunar-itinerary"
+        ]
+      }
+    ]
+  }
+}

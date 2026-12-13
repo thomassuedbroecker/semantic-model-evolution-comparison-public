@@ -1,0 +1,12 @@
+{
+  "plan_id": "major-c2bb91e39eb704ef1aeea8fbf62bc08a0b234bb38d8da98c538e7d7890682250",
+  "expected_parent": "a4023df969b05fcb2db89afaca465b979722a337e584e917af52f0fb7f13bd17",
+  "source_ontology_revision": "72e2516025d0516f2043304c59ddbe62a405c56830fda8bca1377331e096b565",
+  "target_ontology_revision": "70c0034412506e115afdde79964efbf3723d4eb37230ccccfbb8dc9b1b9f7e70",
+  "transformation_revision": "2004af0fd1cca0aa24bff0db1c4bbef51931e94ab4995c69f399ccfa05d2113c",
+  "status": "approved",
+  "origin": "human",
+  "reviewer": "Thomas Suedbroecker",
+  "evidence": "Lab 4 step 3 summary of major-c2bb91\u2026.json; the owner confirmed using this review for the project registry; see docs/migrations/reviews/user-approval.md",
+  "reviewed_at": "recorded at review time; date omitted"
+}

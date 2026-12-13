@@ -1,0 +1,27 @@
+{
+  "third_party/pymongo-4.20.2/LICENSE": {
+    "source": "pymongo-4.20.2.dist-info/licenses/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "modifications": "none"
+  },
+  "third_party/dnspython-2.9.2/LICENSE": {
+    "source": "dnspython-2.9.2.dist-info/licenses/LICENSE",
+    "sha256": "c3ea3ff5654b329c19d3bc5f7481af623c3dded4a6145585499f843ad3d741cd",
+    "modifications": "none"
+  },
+  "third_party/mongodb-8.0.17/LICENSE-Community.txt": {
+    "source": "mongodb/mongo r8.0.17/LICENSE-Community.txt",
+    "sha256": "09d99ca61eb07873d5334077acba22c33e7f7d0a9fa08c92734e0ac8430d6e27",
+    "modifications": "none"
+  },
+  "third_party/mongodb-8.0.17/README.third_party.md": {
+    "source": "mongodb/mongo r8.0.17/README.third_party.md",
+    "sha256": "02aac1f4b8a784e394b49eae23cf10b797e45a7b220145a3b650dcb534d40b77",
+    "modifications": "none"
+  },
+  "third_party/mongodb-8.0.17/copyright": {
+    "source": "/usr/share/doc/mongodb-org-server/copyright in mongo:8.0.17",
+    "sha256": "f650d14ccf7865b7a4057254d4b2cc4d83b95258959f14acc03de97f7592f27e",
+    "modifications": "none"
+  }
+}

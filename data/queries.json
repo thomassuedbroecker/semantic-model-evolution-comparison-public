@@ -1,0 +1,49 @@
+{
+  "company_services": {
+    "start": "galaxium",
+    "path": [
+      "OFFERS"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "duplicates": "preserve"
+  },
+  "company_destinations": {
+    "start": "galaxium",
+    "path": [
+      "OFFERS",
+      "VISITS"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "duplicates": "preserve"
+  },
+  "company_training_requirements": {
+    "start": "galaxium",
+    "path": [
+      "OFFERS",
+      "REQUIRES"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "duplicates": "preserve"
+  },
+  "company_travel_destinations": {
+    "start": "galaxium",
+    "path": [
+      "OFFERS",
+      "TRAVELS_TO"
+    ],
+    "columns": [
+      "id",
+      "name"
+    ],
+    "duplicates": "preserve"
+  }
+}

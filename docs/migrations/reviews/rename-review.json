@@ -1,0 +1,12 @@
+{
+  "plan_id": "major-e91d693876093414642593a12cb53ee49c10ad763cbddda3716d9571bfcb22b1",
+  "expected_parent": "a4023df969b05fcb2db89afaca465b979722a337e584e917af52f0fb7f13bd17",
+  "transformation_revision": "5f205f83f4563b0414c2d84fcba62dd1e1db6c43a354fc5e24d9ea91d2328325",
+  "target_ontology_revision": "70c0034412506e115afdde79964efbf3723d4eb37230ccccfbb8dc9b1b9f7e70",
+  "source_ontology_revision": "72e2516025d0516f2043304c59ddbe62a405c56830fda8bca1377331e096b565",
+  "status": "approved",
+  "origin": "human",
+  "reviewer": "current session user",
+  "evidence": "docs/migrations/reviews/user-approval.md; current conversation affirmative response to application question",
+  "reviewed_at": "precise response time unrecorded"
+}

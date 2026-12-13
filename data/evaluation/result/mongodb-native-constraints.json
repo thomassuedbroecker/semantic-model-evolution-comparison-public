@@ -1,0 +1,247 @@
+{
+  "command": "PYTHONPATH=code:code/applications .venv/bin/python (inline native constraint probes recorded in narrative)",
+  "checks": [
+    {
+      "name": "native shape validator",
+      "result": "PASS",
+      "expected_error_code": 121,
+      "actual_error_code": 121,
+      "ids": [
+        "AT-002",
+        "AT-008"
+      ]
+    },
+    {
+      "name": "native unique identity",
+      "result": "PASS",
+      "expected_error_code": 11000,
+      "actual_error_code": 11000,
+      "ids": [
+        "AT-002",
+        "AT-008"
+      ]
+    },
+    {
+      "name": "unchanged history after native rejections",
+      "result": "PASS",
+      "ids": [
+        "AT-008"
+      ]
+    }
+  ],
+  "exit_status": 0,
+  "human_review": "pending",
+  "collection_options": {
+    "active": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "additionalProperties": false,
+          "required": [
+            "_id",
+            "state",
+            "lock"
+          ],
+          "properties": {
+            "_id": {
+              "bsonType": "string"
+            },
+            "state": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "lock": {
+              "bsonType": [
+                "int",
+                "long"
+              ]
+            }
+          }
+        }
+      },
+      "validationLevel": "strict",
+      "validationAction": "error"
+    },
+    "states": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "additionalProperties": false,
+          "required": [
+            "_id",
+            "parent",
+            "ontology",
+            "sources",
+            "manifest",
+            "members"
+          ],
+          "properties": {
+            "_id": {
+              "bsonType": "string"
+            },
+            "parent": {
+              "bsonType": [
+                "string",
+                "null"
+              ]
+            },
+            "ontology": {
+              "bsonType": "string"
+            },
+            "sources": {
+              "bsonType": "string"
+            },
+            "manifest": {
+              "bsonType": "string"
+            },
+            "members": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "string"
+              }
+            }
+          }
+        }
+      },
+      "validationLevel": "strict",
+      "validationAction": "error"
+    },
+    "ontologies": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "additionalProperties": false,
+          "required": [
+            "_id",
+            "revision",
+            "json"
+          ],
+          "properties": {
+            "_id": {
+              "bsonType": "string"
+            },
+            "revision": {
+              "bsonType": "string"
+            },
+            "json": {
+              "bsonType": "string"
+            }
+          }
+        }
+      },
+      "validationLevel": "strict",
+      "validationAction": "error"
+    },
+    "revisions": {
+      "validator": {
+        "$jsonSchema": {
+          "bsonType": "object",
+          "additionalProperties": false,
+          "required": [
+            "_id",
+            "kind",
+            "logical",
+            "type",
+            "json"
+          ],
+          "properties": {
+            "_id": {
+              "bsonType": "string"
+            },
+            "kind": {
+              "bsonType": "string",
+              "enum": [
+                "entities",
+                "relationships"
+              ]
+            },
+            "logical": {
+              "bsonType": "string"
+            },
+            "type": {
+              "bsonType": "string"
+            },
+            "json": {
+              "bsonType": "string"
+            },
+            "source": {
+              "bsonType": "string"
+            },
+            "target": {
+              "bsonType": "string"
+            },
+            "name": {
+              "bsonType": "string"
+            }
+          }
+        }
+      },
+      "validationLevel": "strict",
+      "validationAction": "error"
+    }
+  },
+  "indexes": {
+    "active": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      }
+    ],
+    "states": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "parent": 1
+        },
+        "name": "parent_1",
+        "unique": true
+      }
+    ],
+    "ontologies": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "revision": 1
+        },
+        "name": "revision_1",
+        "unique": true
+      }
+    ],
+    "revisions": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "kind": 1,
+          "logical": 1
+        },
+        "name": "kind_1_logical_1"
+      }
+    ]
+  }
+}

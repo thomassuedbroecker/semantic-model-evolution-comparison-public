@@ -1,0 +1,28 @@
+{
+  "exit_status": 1,
+  "steps": [
+    {
+      "command": [
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/.venv/bin/python",
+        "code/automations/learning-runner.py",
+        "inspect",
+        "--instance",
+        "learning01",
+        "--port-offset",
+        "9000",
+        "--backend",
+        "mongodb",
+        "--state",
+        "S4",
+        "--report",
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/docs/evaluation/learning-mongodb-history01/read-S4.json"
+      ],
+      "expected_exit": 0,
+      "exit_status": 1
+    },
+    {
+      "failure": "read-S4"
+    }
+  ],
+  "scope": "MongoDB only, persisted historical reads; restart command status is separate"
+}

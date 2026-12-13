@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+# Official driver and its required timezone dependency; no optional extras.
+neo4j==6.4.0
+pytz==2026.6

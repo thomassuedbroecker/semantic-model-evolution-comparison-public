@@ -1,0 +1,443 @@
+{
+  "command": [
+    "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/.venv/bin/python",
+    "code/automations/learning-runner.py",
+    "commit",
+    "--instance",
+    "learning01",
+    "--port-offset",
+    "9000",
+    "--backend",
+    "mongodb",
+    "--report",
+    "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/docs/evaluation/learning-mongodb01/S1.json",
+    "--state",
+    "S1",
+    "--expected-parent",
+    "S0"
+  ],
+  "action": "commit",
+  "instance": "learning01",
+  "ports": {
+    "bolt": 46687,
+    "http": 46474,
+    "mongodb": 56017
+  },
+  "python": "3.14.2",
+  "backends": {
+    "mongodb": {
+      "active_before": "eaaf20756319d8afcdb3affbf7997c88374afd1e2db7b1dbd7e1529de48e48ec",
+      "result_state": "76269b640a4d5dc55a725f42a7ef34b03a927fcbc9847d900bc034c46cf0db90",
+      "manifest": {
+        "state_id": "76269b640a4d5dc55a725f42a7ef34b03a927fcbc9847d900bc034c46cf0db90",
+        "parent": "eaaf20756319d8afcdb3affbf7997c88374afd1e2db7b1dbd7e1529de48e48ec",
+        "ontology_version": "1.0.0",
+        "ontology_revision": "f25dad0b68f6153df9157eca5c4ba6130d4a92091d18f74f74b991357caad9e7",
+        "content_revision": "243a5ea7c7b3acbd8585285890d1ca4345b924f0f960e06c6691a9573857ab79",
+        "local_schemas": [
+          [
+            "entities",
+            "Company",
+            "1.0.0"
+          ],
+          [
+            "entities",
+            "Destination",
+            "1.0.0"
+          ],
+          [
+            "entities",
+            "Service",
+            "1.0.0"
+          ],
+          [
+            "relationships",
+            "OFFERS",
+            "1.0.0"
+          ],
+          [
+            "relationships",
+            "VISITS",
+            "1.0.0"
+          ]
+        ],
+        "members": [
+          [
+            "entities",
+            "galaxium",
+            "49ab2a35120b182384ffa9dee03f587c3b47bb23d17abea9d0a8414921ae5730"
+          ],
+          [
+            "entities",
+            "lunar-excursions",
+            "4e11aa988474fac72cb55635ecbe2bc1b49dcb98083f33f1d7b13cce4361b3ed"
+          ],
+          [
+            "entities",
+            "lunar-photography-tours",
+            "25050f6e7c661713704115377def33ebd1a90e552f1598548ffe12f08294d7fd"
+          ],
+          [
+            "entities",
+            "moon",
+            "34b6699095a2ec70a14cbd354d74afa1f187917b5c871d2ce0ada1f29089a59e"
+          ],
+          [
+            "entities",
+            "orbital-flights",
+            "2b0e247347d1c302ef04f3a80610a94f0f52b9661b5643e0d3ff84a9eb2eff98"
+          ],
+          [
+            "entities",
+            "space-hotel-stays",
+            "15333b409523dd576925d98c0dde75e93f3ca0a66df72e6aad376222d40014e6"
+          ],
+          [
+            "relationships",
+            "company-overview:galaxium:OFFERS:lunar-excursions",
+            "db324bb4fe265674dc32dc309bcd0c5cef1031a4990f0e239bb1b5722832f85f"
+          ],
+          [
+            "relationships",
+            "company-overview:galaxium:OFFERS:lunar-photography-tours",
+            "64b3d5ab08e5fac20e2aabc7756fe628ed9d7ff0be0c85f6eea2f0bc933d1784"
+          ],
+          [
+            "relationships",
+            "company-overview:galaxium:OFFERS:orbital-flights",
+            "de372770dcaf58f80cd7a5440e44b21b7cd2cdf44a3984e70966c68b6439131f"
+          ],
+          [
+            "relationships",
+            "company-overview:galaxium:OFFERS:space-hotel-stays",
+            "4a216c46ca4cbac12d31484d70a12e19ece373e265b9d45eeca9b45665b6e653"
+          ],
+          [
+            "relationships",
+            "lunar-itinerary:lunar-excursions:VISITS:moon",
+            "a1edf1e29f43b851d465494fc8f40c5472bb964216aa08d6f4b85cc2d58a4dcd"
+          ]
+        ]
+      },
+      "export": {
+        "ontology": {
+          "dependencies": [
+            {
+              "entity_type": "Service",
+              "incoming": "OFFERS",
+              "minimum": 1
+            }
+          ],
+          "description": "Baseline company services and destinations.",
+          "entities": {
+            "Company": {
+              "properties": {
+                "description": {
+                  "nullable": true,
+                  "required": false,
+                  "type": "string"
+                },
+                "name": {
+                  "nullable": false,
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "schema_version": "1.0.0"
+            },
+            "Destination": {
+              "properties": {
+                "description": {
+                  "nullable": true,
+                  "required": false,
+                  "type": "string"
+                },
+                "name": {
+                  "nullable": false,
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "schema_version": "1.0.0"
+            },
+            "Service": {
+              "properties": {
+                "description": {
+                  "nullable": true,
+                  "required": false,
+                  "type": "string"
+                },
+                "name": {
+                  "nullable": false,
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "schema_version": "1.0.0"
+            }
+          },
+          "relationships": {
+            "OFFERS": {
+              "description": "Company offers service.",
+              "properties": {
+                "confirmed": {
+                  "nullable": false,
+                  "required": true,
+                  "type": "boolean"
+                }
+              },
+              "schema_version": "1.0.0",
+              "source": "Company",
+              "target": "Service"
+            },
+            "VISITS": {
+              "description": "Service visits destination.",
+              "properties": {
+                "confirmed": {
+                  "nullable": false,
+                  "required": true,
+                  "type": "boolean"
+                }
+              },
+              "schema_version": "1.0.0",
+              "source": "Service",
+              "target": "Destination"
+            }
+          },
+          "version": "1.0.0"
+        },
+        "data": {
+          "entities": [
+            {
+              "id": "galaxium",
+              "owners": [
+                "company-overview"
+              ],
+              "properties": {
+                "name": "Galaxium Travels"
+              },
+              "type": "Company"
+            },
+            {
+              "id": "lunar-excursions",
+              "owners": [
+                "company-overview",
+                "lunar-itinerary"
+              ],
+              "properties": {
+                "name": "Lunar Excursions"
+              },
+              "type": "Service"
+            },
+            {
+              "id": "lunar-photography-tours",
+              "owners": [
+                "company-overview"
+              ],
+              "properties": {
+                "name": "Lunar Photography Tours"
+              },
+              "type": "Service"
+            },
+            {
+              "id": "moon",
+              "owners": [
+                "lunar-itinerary"
+              ],
+              "properties": {
+                "name": "Moon"
+              },
+              "type": "Destination"
+            },
+            {
+              "id": "orbital-flights",
+              "owners": [
+                "company-overview"
+              ],
+              "properties": {
+                "name": "Orbital Flights"
+              },
+              "type": "Service"
+            },
+            {
+              "id": "space-hotel-stays",
+              "owners": [
+                "company-overview"
+              ],
+              "properties": {
+                "name": "Space Hotel Stays"
+              },
+              "type": "Service"
+            }
+          ],
+          "relationships": [
+            {
+              "id": "company-overview:galaxium:OFFERS:lunar-excursions",
+              "owners": [
+                "company-overview"
+              ],
+              "properties": {
+                "confirmed": true
+              },
+              "source": "galaxium",
+              "target": "lunar-excursions",
+              "type": "OFFERS"
+            },
+            {
+              "id": "company-overview:galaxium:OFFERS:lunar-photography-tours",
+              "owners": [
+                "company-overview"
+              ],
+              "properties": {
+                "confirmed": true
+              },
+              "source": "galaxium",
+              "target": "lunar-photography-tours",
+              "type": "OFFERS"
+            },
+            {
+              "id": "company-overview:galaxium:OFFERS:orbital-flights",
+              "owners": [
+                "company-overview"
+              ],
+              "properties": {
+                "confirmed": true
+              },
+              "source": "galaxium",
+              "target": "orbital-flights",
+              "type": "OFFERS"
+            },
+            {
+              "id": "company-overview:galaxium:OFFERS:space-hotel-stays",
+              "owners": [
+                "company-overview"
+              ],
+              "properties": {
+                "confirmed": true
+              },
+              "source": "galaxium",
+              "target": "space-hotel-stays",
+              "type": "OFFERS"
+            },
+            {
+              "id": "lunar-itinerary:lunar-excursions:VISITS:moon",
+              "owners": [
+                "lunar-itinerary"
+              ],
+              "properties": {
+                "confirmed": true
+              },
+              "source": "lunar-excursions",
+              "target": "moon",
+              "type": "VISITS"
+            }
+          ],
+          "sources": [
+            "company-overview",
+            "lunar-itinerary"
+          ]
+        }
+      },
+      "queries": {
+        "company_services": [
+          {
+            "id": "lunar-excursions",
+            "name": "Lunar Excursions"
+          },
+          {
+            "id": "lunar-photography-tours",
+            "name": "Lunar Photography Tours"
+          },
+          {
+            "id": "orbital-flights",
+            "name": "Orbital Flights"
+          },
+          {
+            "id": "space-hotel-stays",
+            "name": "Space Hotel Stays"
+          }
+        ],
+        "company_destinations": [
+          {
+            "id": "moon",
+            "name": "Moon"
+          }
+        ]
+      },
+      "unsupported_queries": [
+        "company_training_requirements",
+        "company_travel_destinations"
+      ],
+      "inventory_unchanged": true,
+      "inventory_sha256": "c81067590f10b4b31c87335f9988fbfa3c6045b50d5f6df87e75f5cc2416e65d",
+      "active_after": "76269b640a4d5dc55a725f42a7ef34b03a927fcbc9847d900bc034c46cf0db90"
+    }
+  },
+  "human_review": "pending",
+  "scope": "tutorial commands; full criterion acceptance is separate",
+  "hashes": {
+    "code/applications/neo4j/adapter.py": "720710d1433bb70b29bef7a98a01034bab743f71b47d63567717811386cd2d92",
+    "code/applications/mongodb/adapter.py": "47016b6bc6a69570a21d587a71af4472d55807c703ec1fb4127d6d9d25c3ea6e",
+    "code/applications/common/adapter.py": "929669fcd335c7779d8bdfb62f67af8ab10a7550fdbe6f9d599e96245097098b",
+    "code/applications/common/__init__.py": "fb336f298157d6597f02e32fd1f6ac0ddd9e940dd8b129698f0da9bce4c5321b",
+    "code/applications/common/model.py": "8e7c67b1af9755567c9a7f8a6a463cea21197f11d3b10fa20ab227979f2e1309",
+    "code/applications/common/migration_application.py": "716850c8e13cfb83d3230d0c16e2e0e6e62ff3fe5d4db27ac1b710ab8b65adc5",
+    "code/applications/common/queries.py": "495cf90688d4478117fd800e684f98343e7a80fb9c4027db82200e2a90e211ff",
+    "code/applications/common/migration.py": "7ef6d5ed3d77b67dd0d3296ee168d6c5bbe9c004bac0ce8eedbbb1b4616aa656",
+    "code/automations/test-parity.sh": "ad55a74c4764f9a2c5f0b488edf82e21ca1020f2a72f2f0ee3c940bbc097486f",
+    "code/automations/prepare-migration-plan.py": "8e63706927c6512865b687cf22815012a63f7b1761b25b0f5c599debd2a7be2f",
+    "code/automations/setup-mongodb.sh": "0c60f2b1d389c11fbf5b7cda5617cf6ff13b316ef3e29fb012eee2e77586e9f1",
+    "code/automations/mongo-entrypoint.sh": "d077f4936529dc2156fb36055d1bcca1c71a94d5dc320de72ce0515d03283ecd",
+    "code/automations/setup-neo4j.sh": "e223ca5faca921dc69b5e0d607710ba81cf7a64fca8d28355fd0dcccbdda6cbd",
+    "code/automations/run-regression.py": "722ac865b24120f1e098078880b5c446db1bbf0ce499914804e67172dc2c091b",
+    "code/automations/summarize-regression.py": "4fa6864802544c9b8cc30e7594486c41bc41e34129b4bb1867aa9eb3397488e9",
+    "code/automations/apply-reviewed-migration.py": "cfa148e0fb40fcf6c82a3a6bd209a6add5b4cae092ffaf53e9d2739b903c8875",
+    "code/automations/inspect-regression-runtime.py": "3683112ab3f251cca8a79b45d0ae62bb76af568c2f3f15fa52a8052e9c3257a7",
+    "code/automations/compose.yaml": "08691dbf808c63c1b6fda3509f8cdec8508fc4bb0806ea1f24846bd5e6b17c91",
+    "code/automations/mongo-health.js": "4c3417283614e7b39dc4560152c208de4781e3705300bd633bca2f62c4862042",
+    "code/automations/audit-regression.py": "f4b0d0f9ca1f8d5e0078c8c7ee7c9c926328087de0f0cb3e1f10cbafa1b15960",
+    "code/automations/test-offline.sh": "32ca62a3b694c27e045a0a8714a013894c7d4207a10a41a2de3551490afb0978",
+    "code/automations/containers.sh": "c3d57791c2353e5b316e7b1c2083027b846703df77c249be2e46d0a226356ab2",
+    "code/automations/learning-runner.py": "6959e223eb929a4714f56b47fd0191dfc22c8d4356ee2a6479307819beed1415",
+    "code/automations/test-neo4j.sh": "e83ccba733a66f443ca8fa7f4d5aea9e6e5be0ab37ec82e51f3f1506a32aa436",
+    "code/automations/check_offline.py": "0ee687ff67cc8ed7c7276fe033ea729fdcfdc2f73c69d64cf9c58d73f4b6adc5",
+    "code/automations/verify-learning.py": "821d46528f77aa6dd92160f217df25c36c74596ab8dc05f75c519c7527763a01",
+    "code/data/source-hashes.json": "1472906e4a211f0d7ae95da20f7fb1b24be2cc97f7244067c2d7cf10400e43a1",
+    "code/data/queries.json": "50f1691e808d10a150ead0ea816b0645d414dd3e11fdfe359285acfa84426f7b",
+    "code/data/README.md": "c1269a8b8c8efd910f7158f0c6f2f80a282fad873f7ef77133132512960d9fd6",
+    "code/data/ontologies/2.0.0.json": "5b31d253cab1a905ede2c3d599c7799eda781e0bc232937743e5ac168ca2c650",
+    "code/data/ontologies/1.1.0.json": "8a2b938952f2100c067b98adb2fc48c6f49e382fe2eaf37e3ee1bf6e1fbf9f97",
+    "code/data/ontologies/1.0.1.json": "475c8b3f59c3a2eb258898f1d52b7e8991f274223826c42e8ce6ecf834e4d471",
+    "code/data/ontologies/1.0.0.json": "b4c2dc354f3983eca3246deb8f14904e81fa703cb60bac4d3e99d6f92206ee51",
+    "code/data/expected/S0-queries.json": "a5072b0123fd5efb15dc91cbb5829e70ca97a0104437797a251466aeedde7591",
+    "code/data/expected/S1-queries.json": "b3e463826d56cd8065c207d83e17e8a67d600e13e992a18837568cfeb12d73b1",
+    "code/data/expected/S1.json": "8d3420bb9bf09a0cd164de7375e6c17e409747ef72d2899e896d7a0721aba254",
+    "code/data/expected/S0.json": "110e864709cef9f8b05e61d595b1ea2012e6c9e1d2e00df99d48aba6abf2adf6",
+    "code/data/expected/impact-rename.json": "be7674173d662b37d1d39470a893d134fdfd318787136ec99feadc19785f9a05",
+    "code/data/expected/S3.json": "39a0f11f467369fe3f6581e931febfbc697be1effb829300d884eae93ac9d137",
+    "code/data/expected/impact-endpoint.json": "e9b26bc33d1998ce0c462e07af5af5be996eb5009b930b137f06bfe4e5a5d223",
+    "code/data/expected/S2.json": "04e4197e9b7799ed80b4e938dd3fa53917f36d8ca0c8abbe50c3fb8eb1ec4687",
+    "code/data/expected/S4-queries.json": "980137c3ac16b34528c7bc2ea0938c9e0bdad94e9f875372884430e27c972587",
+    "code/data/expected/S3-queries.json": "5e55fd2f70e7d929e786e4d626f1712c95a0b8f39707c498d11a9d7f62935b9e",
+    "code/data/expected/S2-queries.json": "b3e463826d56cd8065c207d83e17e8a67d600e13e992a18837568cfeb12d73b1",
+    "code/data/expected/S4.json": "6724226355442de74e7d39851ad51c9dc97f87f8dc2b16bcf8b85eff21b38153",
+    "code/data/states/S1.json": "a1c0e923160dd31d7896b78c218997f499f07120cba121bea07f6b5018988786",
+    "code/data/states/S0.json": "743024c685263e886ea2c748b1723a371fe2d3c6de152a84a75a46155aee8193",
+    "code/data/states/S3.json": "ed2c96910a17bc6c692689409ccc5c98760fcb2021af06055de7a519aeb2e24f",
+    "code/data/states/S2.json": "a1c0e923160dd31d7896b78c218997f499f07120cba121bea07f6b5018988786",
+    "code/data/states/S4.json": "150e735c2cbe1391d3bc9548d5ade29474bb6bc53f640c6ab6d98f57a87fb43d",
+    "code/data/proposals/upstream-endpoint-rejection.json": "a82c9ee1394e2490d259dc242324a507815a617fac7906432cf53f2ba80014d3",
+    "docs/migrations/major-e91d693876093414642593a12cb53ee49c10ad763cbddda3716d9571bfcb22b1.json": "25334287a3f88b02bdf0667884727a258e2cc3903104fcb9055cb2f0110d2cdb",
+    "docs/migrations/README.md": "8c580a3edc887587d1d587a26bf12157faca696ac062b3a5bcd346678436f4a6",
+    "docs/migrations/reviews/user-approval.md": "c3ea8677ccd578a73b61ca2c7377addd348497711eeb9ca2f5b675379536c138",
+    "docs/migrations/reviews/rename-review.json": "57f8cf817ff722ccddc7543fd83e91950564bbde93fef762243ba5586b8ce0bb"
+  },
+  "drivers": {
+    "neo4j": "6.4.0",
+    "pymongo": "4.20.2",
+    "pytz": "2026.6",
+    "dnspython": "2.9.2"
+  },
+  "fixture_oracles_match": true,
+  "exit_status": 0
+}

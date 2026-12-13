@@ -1,0 +1,312 @@
+{
+  "structures": {
+    "entities": {},
+    "relationships": {
+      "REQUIRES": {
+        "before": {
+          "schema_version": "1.0.0",
+          "source": "Service",
+          "target": "Training",
+          "description": "Service requires completion of training before departure.",
+          "properties": {
+            "confirmed": {
+              "type": "boolean",
+              "required": true,
+              "nullable": false
+            }
+          }
+        },
+        "after": {
+          "schema_version": "1.0.0",
+          "source": "Destination",
+          "target": "Training",
+          "description": "Service requires completion of training before departure.",
+          "properties": {
+            "confirmed": {
+              "type": "boolean",
+              "required": true,
+              "nullable": false
+            }
+          }
+        }
+      },
+      "TRAVELS_TO": {
+        "before": null,
+        "after": {
+          "schema_version": "1.0.0",
+          "source": "Service",
+          "target": "Destination",
+          "description": "The service itinerary includes the destination; this does not assert permanent presence.",
+          "properties": {
+            "confirmed": {
+              "type": "boolean",
+              "required": true,
+              "nullable": false
+            }
+          }
+        }
+      },
+      "VISITS": {
+        "before": {
+          "schema_version": "1.0.0",
+          "source": "Service",
+          "target": "Destination",
+          "description": "The service itinerary includes the destination; this does not assert permanent presence.",
+          "properties": {
+            "confirmed": {
+              "type": "boolean",
+              "required": true,
+              "nullable": false
+            }
+          }
+        },
+        "after": null
+      }
+    }
+  },
+  "facts": [
+    {
+      "id": "lunar-itinerary:lunar-excursions:VISITS:moon",
+      "type": "VISITS",
+      "source": "lunar-excursions",
+      "target": "moon",
+      "properties": {
+        "confirmed": true
+      },
+      "owners": [
+        "lunar-itinerary"
+      ]
+    },
+    {
+      "id": "lunar-training-policy:lunar-excursions:REQUIRES:lunar-surface-safety",
+      "type": "REQUIRES",
+      "source": "lunar-excursions",
+      "target": "lunar-surface-safety",
+      "properties": {
+        "confirmed": true
+      },
+      "owners": [
+        "lunar-training-policy"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "lunar-excursions",
+      "type": "Service",
+      "properties": {
+        "name": "Lunar Excursions"
+      },
+      "owners": [
+        "company-overview",
+        "lunar-itinerary",
+        "lunar-training-policy"
+      ]
+    },
+    {
+      "id": "lunar-surface-safety",
+      "type": "Training",
+      "properties": {
+        "name": "Lunar Surface Safety"
+      },
+      "owners": [
+        "lunar-training-policy"
+      ]
+    },
+    {
+      "id": "moon",
+      "type": "Destination",
+      "properties": {
+        "name": "Moon"
+      },
+      "owners": [
+        "lunar-itinerary"
+      ]
+    }
+  ],
+  "direct_entity_ids": [],
+  "dependencies": [
+    {
+      "entity_type": "Training",
+      "incoming": "REQUIRES",
+      "minimum": 1
+    }
+  ],
+  "queries": {
+    "company_destinations": {
+      "start": "galaxium",
+      "path": [
+        "OFFERS",
+        "VISITS"
+      ],
+      "columns": [
+        "id",
+        "name"
+      ],
+      "duplicates": "preserve"
+    },
+    "company_training_requirements": {
+      "start": "galaxium",
+      "path": [
+        "OFFERS",
+        "REQUIRES"
+      ],
+      "columns": [
+        "id",
+        "name"
+      ],
+      "duplicates": "preserve"
+    }
+  },
+  "owners": [
+    "company-overview",
+    "lunar-itinerary",
+    "lunar-training-policy"
+  ],
+  "local_schemas": {
+    "entities": {
+      "Destination": {
+        "before": {
+          "schema_version": "1.0.0",
+          "properties": {
+            "name": {
+              "type": "string",
+              "required": true,
+              "nullable": false
+            },
+            "description": {
+              "type": "string",
+              "required": false,
+              "nullable": true
+            }
+          }
+        },
+        "after": {
+          "schema_version": "1.0.0",
+          "properties": {
+            "name": {
+              "type": "string",
+              "required": true,
+              "nullable": false
+            },
+            "description": {
+              "type": "string",
+              "required": false,
+              "nullable": true
+            }
+          }
+        }
+      },
+      "Service": {
+        "before": {
+          "schema_version": "1.0.0",
+          "properties": {
+            "name": {
+              "type": "string",
+              "required": true,
+              "nullable": false
+            },
+            "description": {
+              "type": "string",
+              "required": false,
+              "nullable": true
+            }
+          }
+        },
+        "after": {
+          "schema_version": "1.0.0",
+          "properties": {
+            "name": {
+              "type": "string",
+              "required": true,
+              "nullable": false
+            },
+            "description": {
+              "type": "string",
+              "required": false,
+              "nullable": true
+            }
+          }
+        }
+      },
+      "Training": {
+        "before": {
+          "schema_version": "1.0.0",
+          "properties": {
+            "name": {
+              "type": "string",
+              "required": true,
+              "nullable": false
+            },
+            "description": {
+              "type": "string",
+              "required": false,
+              "nullable": true
+            }
+          }
+        },
+        "after": {
+          "schema_version": "1.0.0",
+          "properties": {
+            "name": {
+              "type": "string",
+              "required": true,
+              "nullable": false
+            },
+            "description": {
+              "type": "string",
+              "required": false,
+              "nullable": true
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "REQUIRES": {
+        "before": {
+          "schema_version": "1.0.0",
+          "source": "Service",
+          "target": "Training",
+          "description": "Service requires completion of training before departure.",
+          "properties": {
+            "confirmed": {
+              "type": "boolean",
+              "required": true,
+              "nullable": false
+            }
+          }
+        },
+        "after": {
+          "schema_version": "1.0.0",
+          "source": "Destination",
+          "target": "Training",
+          "description": "Service requires completion of training before departure.",
+          "properties": {
+            "confirmed": {
+              "type": "boolean",
+              "required": true,
+              "nullable": false
+            }
+          }
+        }
+      },
+      "VISITS": {
+        "before": {
+          "schema_version": "1.0.0",
+          "source": "Service",
+          "target": "Destination",
+          "description": "The service itinerary includes the destination; this does not assert permanent presence.",
+          "properties": {
+            "confirmed": {
+              "type": "boolean",
+              "required": true,
+              "nullable": false
+            }
+          }
+        },
+        "after": null
+      }
+    }
+  }
+}

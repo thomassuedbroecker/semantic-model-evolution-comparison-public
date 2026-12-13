@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+# Read-only browser UI for the MongoDB of one running learning, regression or
+# parity instance, available in every lab. Started and stopped only through
+# mongo-ui.sh (called by learning-runner.py and run-regression.py), which joins the
+# instance's own Compose network and passes MONGODB_USER and MONGODB_PASSWORD from .env.
+# It is not part of any acceptance check and never touches compose.yaml.
+services:
+  mongo-express:
+    image: mongo-express:1.0.2@sha256:1b23d7976f0210dbec74045c209e52fbb26d29b2e873d6c6fa3d3f0ae32c2a64
+    ports:
+      - "127.0.0.1:${MONGO_UI_PORT:?Set MONGO_UI_PORT}:8081"
+    environment:
+      ME_CONFIG_MONGODB_URL: "mongodb://${MONGODB_USER:?Set MONGODB_USER}:${MONGODB_PASSWORD:?Set MONGODB_PASSWORD}@mongodb:${MONGODB_PORT:?Set MONGODB_PORT}/?authSource=admin&directConnection=true"
+      ME_CONFIG_MONGODB_ENABLE_ADMIN: "true"
+      ME_CONFIG_OPTIONS_READONLY: "true"
+      ME_CONFIG_BASICAUTH: "true"
+      ME_CONFIG_BASICAUTH_USERNAME: ${MONGODB_USER}
+      ME_CONFIG_BASICAUTH_PASSWORD: ${MONGODB_PASSWORD}
+      ME_CONFIG_SITE_COOKIESECRET: ${MONGO_UI_SECRET:?Set MONGO_UI_SECRET}
+      ME_CONFIG_SITE_SESSIONSECRET: ${MONGO_UI_SECRET}
+      ME_CONFIG_CONNECT_RETRIES: "30"
+    networks: [instance]
+    restart: "no"
+networks:
+  instance:
+    external: true
+    name: ${MONGO_UI_NETWORK:?Set MONGO_UI_NETWORK}

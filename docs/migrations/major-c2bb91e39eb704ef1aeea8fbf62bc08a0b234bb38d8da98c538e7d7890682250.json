@@ -1,0 +1,764 @@
+{
+  "plan_id": "major-c2bb91e39eb704ef1aeea8fbf62bc08a0b234bb38d8da98c538e7d7890682250",
+  "expected_parent": "a4023df969b05fcb2db89afaca465b979722a337e584e917af52f0fb7f13bd17",
+  "source_ontology": {
+    "version": "1.1.0",
+    "revision": "72e2516025d0516f2043304c59ddbe62a405c56830fda8bca1377331e096b565"
+  },
+  "target_ontology": {
+    "version": "2.0.0",
+    "revision": "70c0034412506e115afdde79964efbf3723d4eb37230ccccfbb8dc9b1b9f7e70"
+  },
+  "target_definition": {
+    "version": "2.0.0",
+    "description": "Baseline company services and destinations.",
+    "entities": {
+      "Company": {
+        "schema_version": "1.0.0",
+        "properties": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "nullable": false
+          },
+          "description": {
+            "type": "string",
+            "required": false,
+            "nullable": true
+          }
+        }
+      },
+      "Service": {
+        "schema_version": "1.0.0",
+        "properties": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "nullable": false
+          },
+          "description": {
+            "type": "string",
+            "required": false,
+            "nullable": true
+          }
+        }
+      },
+      "Destination": {
+        "schema_version": "1.0.0",
+        "properties": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "nullable": false
+          },
+          "description": {
+            "type": "string",
+            "required": false,
+            "nullable": true
+          }
+        }
+      },
+      "Training": {
+        "schema_version": "1.0.0",
+        "properties": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "nullable": false
+          },
+          "description": {
+            "type": "string",
+            "required": false,
+            "nullable": true
+          }
+        }
+      }
+    },
+    "relationships": {
+      "OFFERS": {
+        "schema_version": "1.0.0",
+        "source": "Company",
+        "target": "Service",
+        "description": "Company offers service.",
+        "properties": {
+          "confirmed": {
+            "type": "boolean",
+            "required": true,
+            "nullable": false
+          }
+        }
+      },
+      "REQUIRES": {
+        "schema_version": "1.0.0",
+        "source": "Service",
+        "target": "Training",
+        "description": "Service requires completion of training before departure.",
+        "properties": {
+          "confirmed": {
+            "type": "boolean",
+            "required": true,
+            "nullable": false
+          }
+        }
+      },
+      "TRAVELS_TO": {
+        "schema_version": "1.0.0",
+        "source": "Service",
+        "target": "Destination",
+        "description": "The service itinerary includes the destination; this does not assert permanent presence.",
+        "properties": {
+          "confirmed": {
+            "type": "boolean",
+            "required": true,
+            "nullable": false
+          }
+        }
+      }
+    },
+    "dependencies": [
+      {
+        "entity_type": "Service",
+        "incoming": "OFFERS",
+        "minimum": 1
+      },
+      {
+        "entity_type": "Training",
+        "incoming": "REQUIRES",
+        "minimum": 1
+      }
+    ]
+  },
+  "transformation": {
+    "revision": "visits-to-travels-to-v1",
+    "from": "VISITS",
+    "to": "TRAVELS_TO",
+    "preserve": [
+      "id",
+      "source",
+      "target",
+      "properties",
+      "owners"
+    ],
+    "new_relationship_schema_version": "1.0.0"
+  },
+  "transformation_revision": "2004af0fd1cca0aa24bff0db1c4bbef51931e94ab4995c69f399ccfa05d2113c",
+  "impact": {
+    "classification": "incompatible",
+    "compatible": false,
+    "previous_version": "1.1.0",
+    "target_version": "2.0.0",
+    "previous_revision": "72e2516025d0516f2043304c59ddbe62a405c56830fda8bca1377331e096b565",
+    "target_revision": "70c0034412506e115afdde79964efbf3723d4eb37230ccccfbb8dc9b1b9f7e70",
+    "patch_report": {
+      "is_patch": false,
+      "machine_contract_unchanged": false,
+      "fixture_failures": [
+        {
+          "fixture": 0,
+          "error": "Undeclared record type"
+        }
+      ],
+      "fixtures_checked": 1,
+      "meaning_review": "pending"
+    },
+    "added_structures": {
+      "entities": [],
+      "relationships": [
+        "TRAVELS_TO"
+      ]
+    },
+    "existing_structures_unchanged": false,
+    "safe_dependencies": true,
+    "meaning_review": "pending",
+    "expected_parent": "a4023df969b05fcb2db89afaca465b979722a337e584e917af52f0fb7f13bd17",
+    "details": {
+      "structures": {
+        "entities": {},
+        "relationships": {
+          "TRAVELS_TO": {
+            "before": null,
+            "after": {
+              "schema_version": "1.0.0",
+              "source": "Service",
+              "target": "Destination",
+              "description": "The service itinerary includes the destination; this does not assert permanent presence.",
+              "properties": {
+                "confirmed": {
+                  "type": "boolean",
+                  "required": true,
+                  "nullable": false
+                }
+              }
+            }
+          },
+          "VISITS": {
+            "before": {
+              "description": "The service itinerary includes the destination; this does not assert permanent presence.",
+              "properties": {
+                "confirmed": {
+                  "nullable": false,
+                  "required": true,
+                  "type": "boolean"
+                }
+              },
+              "schema_version": "1.0.0",
+              "source": "Service",
+              "target": "Destination"
+            },
+            "after": null
+          }
+        }
+      },
+      "facts": [
+        {
+          "id": "lunar-itinerary:lunar-excursions:VISITS:moon",
+          "owners": [
+            "lunar-itinerary"
+          ],
+          "properties": {
+            "confirmed": true
+          },
+          "source": "lunar-excursions",
+          "target": "moon",
+          "type": "VISITS"
+        }
+      ],
+      "entities": [
+        {
+          "id": "lunar-excursions",
+          "owners": [
+            "company-overview",
+            "lunar-itinerary",
+            "lunar-training-policy"
+          ],
+          "properties": {
+            "name": "Lunar Excursions"
+          },
+          "type": "Service"
+        },
+        {
+          "id": "moon",
+          "owners": [
+            "lunar-itinerary"
+          ],
+          "properties": {
+            "name": "Moon"
+          },
+          "type": "Destination"
+        }
+      ],
+      "local_schemas": {
+        "entities": {
+          "Destination": {
+            "before": {
+              "properties": {
+                "description": {
+                  "nullable": true,
+                  "required": false,
+                  "type": "string"
+                },
+                "name": {
+                  "nullable": false,
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "schema_version": "1.0.0"
+            },
+            "after": {
+              "schema_version": "1.0.0",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "required": true,
+                  "nullable": false
+                },
+                "description": {
+                  "type": "string",
+                  "required": false,
+                  "nullable": true
+                }
+              }
+            }
+          },
+          "Service": {
+            "before": {
+              "properties": {
+                "description": {
+                  "nullable": true,
+                  "required": false,
+                  "type": "string"
+                },
+                "name": {
+                  "nullable": false,
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "schema_version": "1.0.0"
+            },
+            "after": {
+              "schema_version": "1.0.0",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "required": true,
+                  "nullable": false
+                },
+                "description": {
+                  "type": "string",
+                  "required": false,
+                  "nullable": true
+                }
+              }
+            }
+          }
+        },
+        "relationships": {
+          "VISITS": {
+            "before": {
+              "description": "The service itinerary includes the destination; this does not assert permanent presence.",
+              "properties": {
+                "confirmed": {
+                  "nullable": false,
+                  "required": true,
+                  "type": "boolean"
+                }
+              },
+              "schema_version": "1.0.0",
+              "source": "Service",
+              "target": "Destination"
+            },
+            "after": null
+          }
+        }
+      },
+      "direct_entity_ids": [],
+      "dependencies": [],
+      "queries": {
+        "company_destinations": {
+          "start": "galaxium",
+          "path": [
+            "OFFERS",
+            "VISITS"
+          ],
+          "columns": [
+            "id",
+            "name"
+          ],
+          "duplicates": "preserve"
+        }
+      },
+      "owners": [
+        "company-overview",
+        "lunar-itinerary",
+        "lunar-training-policy"
+      ]
+    }
+  },
+  "query_catalog_revision": "d1d6b2b60c2192483ea8a797d6791f1367478c5c5c2a9610bd34a0c8472c379d",
+  "query_changes": {
+    "company_destinations": {
+      "at_S3": [
+        "OFFERS",
+        "VISITS"
+      ],
+      "at_S4": "UnsupportedQuery"
+    },
+    "company_travel_destinations": {
+      "at_S3": "UnsupportedQuery",
+      "at_S4": [
+        "OFFERS",
+        "TRAVELS_TO"
+      ]
+    }
+  },
+  "expected_manifest": {
+    "state_id": "480d64fb2a422a47261a125988824725a77eae79ca58678803425a6b92ded8e6",
+    "parent": "a4023df969b05fcb2db89afaca465b979722a337e584e917af52f0fb7f13bd17",
+    "ontology_version": "2.0.0",
+    "ontology_revision": "70c0034412506e115afdde79964efbf3723d4eb37230ccccfbb8dc9b1b9f7e70",
+    "content_revision": "b526edf3507896d940072a5d4c1c94e62f4ce7a8afddd1d51409d67de60d6779",
+    "local_schemas": [
+      [
+        "entities",
+        "Company",
+        "1.0.0"
+      ],
+      [
+        "entities",
+        "Destination",
+        "1.0.0"
+      ],
+      [
+        "entities",
+        "Service",
+        "1.0.0"
+      ],
+      [
+        "entities",
+        "Training",
+        "1.0.0"
+      ],
+      [
+        "relationships",
+        "OFFERS",
+        "1.0.0"
+      ],
+      [
+        "relationships",
+        "REQUIRES",
+        "1.0.0"
+      ],
+      [
+        "relationships",
+        "TRAVELS_TO",
+        "1.0.0"
+      ]
+    ],
+    "members": [
+      [
+        "entities",
+        "galaxium",
+        "49ab2a35120b182384ffa9dee03f587c3b47bb23d17abea9d0a8414921ae5730"
+      ],
+      [
+        "entities",
+        "lunar-excursions",
+        "5a3d5ff2df5099834e89a45bfdb8590a8499d88273e14a4cbe14cbca90f1aafd"
+      ],
+      [
+        "entities",
+        "lunar-photography-tours",
+        "25050f6e7c661713704115377def33ebd1a90e552f1598548ffe12f08294d7fd"
+      ],
+      [
+        "entities",
+        "lunar-surface-safety",
+        "25ded0fba7c94feabb66aa44ab333de201dabcc6fba744f7e80e2e2d284b83b8"
+      ],
+      [
+        "entities",
+        "moon",
+        "34b6699095a2ec70a14cbd354d74afa1f187917b5c871d2ce0ada1f29089a59e"
+      ],
+      [
+        "entities",
+        "orbital-flights",
+        "2b0e247347d1c302ef04f3a80610a94f0f52b9661b5643e0d3ff84a9eb2eff98"
+      ],
+      [
+        "entities",
+        "space-hotel-stays",
+        "15333b409523dd576925d98c0dde75e93f3ca0a66df72e6aad376222d40014e6"
+      ],
+      [
+        "relationships",
+        "company-overview:galaxium:OFFERS:lunar-excursions",
+        "db324bb4fe265674dc32dc309bcd0c5cef1031a4990f0e239bb1b5722832f85f"
+      ],
+      [
+        "relationships",
+        "company-overview:galaxium:OFFERS:lunar-photography-tours",
+        "64b3d5ab08e5fac20e2aabc7756fe628ed9d7ff0be0c85f6eea2f0bc933d1784"
+      ],
+      [
+        "relationships",
+        "company-overview:galaxium:OFFERS:orbital-flights",
+        "de372770dcaf58f80cd7a5440e44b21b7cd2cdf44a3984e70966c68b6439131f"
+      ],
+      [
+        "relationships",
+        "company-overview:galaxium:OFFERS:space-hotel-stays",
+        "4a216c46ca4cbac12d31484d70a12e19ece373e265b9d45eeca9b45665b6e653"
+      ],
+      [
+        "relationships",
+        "lunar-itinerary:lunar-excursions:VISITS:moon",
+        "fac7ec4e05af391238a007f8fee3377633d275e3dd93449818f37dccc2370fa8"
+      ],
+      [
+        "relationships",
+        "lunar-training-policy:lunar-excursions:REQUIRES:lunar-surface-safety",
+        "eb4d8cce2039a553831d6e6491ab886c82f9318d3d2416f7414a197a39fad012"
+      ]
+    ]
+  },
+  "expected_export": {
+    "ontology": {
+      "dependencies": [
+        {
+          "entity_type": "Service",
+          "incoming": "OFFERS",
+          "minimum": 1
+        },
+        {
+          "entity_type": "Training",
+          "incoming": "REQUIRES",
+          "minimum": 1
+        }
+      ],
+      "description": "Baseline company services and destinations.",
+      "entities": {
+        "Company": {
+          "properties": {
+            "description": {
+              "nullable": true,
+              "required": false,
+              "type": "string"
+            },
+            "name": {
+              "nullable": false,
+              "required": true,
+              "type": "string"
+            }
+          },
+          "schema_version": "1.0.0"
+        },
+        "Destination": {
+          "properties": {
+            "description": {
+              "nullable": true,
+              "required": false,
+              "type": "string"
+            },
+            "name": {
+              "nullable": false,
+              "required": true,
+              "type": "string"
+            }
+          },
+          "schema_version": "1.0.0"
+        },
+        "Service": {
+          "properties": {
+            "description": {
+              "nullable": true,
+              "required": false,
+              "type": "string"
+            },
+            "name": {
+              "nullable": false,
+              "required": true,
+              "type": "string"
+            }
+          },
+          "schema_version": "1.0.0"
+        },
+        "Training": {
+          "properties": {
+            "description": {
+              "nullable": true,
+              "required": false,
+              "type": "string"
+            },
+            "name": {
+              "nullable": false,
+              "required": true,
+              "type": "string"
+            }
+          },
+          "schema_version": "1.0.0"
+        }
+      },
+      "relationships": {
+        "OFFERS": {
+          "description": "Company offers service.",
+          "properties": {
+            "confirmed": {
+              "nullable": false,
+              "required": true,
+              "type": "boolean"
+            }
+          },
+          "schema_version": "1.0.0",
+          "source": "Company",
+          "target": "Service"
+        },
+        "REQUIRES": {
+          "description": "Service requires completion of training before departure.",
+          "properties": {
+            "confirmed": {
+              "nullable": false,
+              "required": true,
+              "type": "boolean"
+            }
+          },
+          "schema_version": "1.0.0",
+          "source": "Service",
+          "target": "Training"
+        },
+        "TRAVELS_TO": {
+          "description": "The service itinerary includes the destination; this does not assert permanent presence.",
+          "properties": {
+            "confirmed": {
+              "nullable": false,
+              "required": true,
+              "type": "boolean"
+            }
+          },
+          "schema_version": "1.0.0",
+          "source": "Service",
+          "target": "Destination"
+        }
+      },
+      "version": "2.0.0"
+    },
+    "data": {
+      "entities": [
+        {
+          "id": "galaxium",
+          "owners": [
+            "company-overview"
+          ],
+          "properties": {
+            "name": "Galaxium Travels"
+          },
+          "type": "Company"
+        },
+        {
+          "id": "lunar-excursions",
+          "owners": [
+            "company-overview",
+            "lunar-itinerary",
+            "lunar-training-policy"
+          ],
+          "properties": {
+            "name": "Lunar Excursions"
+          },
+          "type": "Service"
+        },
+        {
+          "id": "lunar-photography-tours",
+          "owners": [
+            "company-overview"
+          ],
+          "properties": {
+            "name": "Lunar Photography Tours"
+          },
+          "type": "Service"
+        },
+        {
+          "id": "lunar-surface-safety",
+          "owners": [
+            "lunar-training-policy"
+          ],
+          "properties": {
+            "name": "Lunar Surface Safety"
+          },
+          "type": "Training"
+        },
+        {
+          "id": "moon",
+          "owners": [
+            "lunar-itinerary"
+          ],
+          "properties": {
+            "name": "Moon"
+          },
+          "type": "Destination"
+        },
+        {
+          "id": "orbital-flights",
+          "owners": [
+            "company-overview"
+          ],
+          "properties": {
+            "name": "Orbital Flights"
+          },
+          "type": "Service"
+        },
+        {
+          "id": "space-hotel-stays",
+          "owners": [
+            "company-overview"
+          ],
+          "properties": {
+            "name": "Space Hotel Stays"
+          },
+          "type": "Service"
+        }
+      ],
+      "relationships": [
+        {
+          "id": "company-overview:galaxium:OFFERS:lunar-excursions",
+          "owners": [
+            "company-overview"
+          ],
+          "properties": {
+            "confirmed": true
+          },
+          "source": "galaxium",
+          "target": "lunar-excursions",
+          "type": "OFFERS"
+        },
+        {
+          "id": "company-overview:galaxium:OFFERS:lunar-photography-tours",
+          "owners": [
+            "company-overview"
+          ],
+          "properties": {
+            "confirmed": true
+          },
+          "source": "galaxium",
+          "target": "lunar-photography-tours",
+          "type": "OFFERS"
+        },
+        {
+          "id": "company-overview:galaxium:OFFERS:orbital-flights",
+          "owners": [
+            "company-overview"
+          ],
+          "properties": {
+            "confirmed": true
+          },
+          "source": "galaxium",
+          "target": "orbital-flights",
+          "type": "OFFERS"
+        },
+        {
+          "id": "company-overview:galaxium:OFFERS:space-hotel-stays",
+          "owners": [
+            "company-overview"
+          ],
+          "properties": {
+            "confirmed": true
+          },
+          "source": "galaxium",
+          "target": "space-hotel-stays",
+          "type": "OFFERS"
+        },
+        {
+          "id": "lunar-itinerary:lunar-excursions:VISITS:moon",
+          "owners": [
+            "lunar-itinerary"
+          ],
+          "properties": {
+            "confirmed": true
+          },
+          "source": "lunar-excursions",
+          "target": "moon",
+          "type": "TRAVELS_TO"
+        },
+        {
+          "id": "lunar-training-policy:lunar-excursions:REQUIRES:lunar-surface-safety",
+          "owners": [
+            "lunar-training-policy"
+          ],
+          "properties": {
+            "confirmed": true
+          },
+          "source": "lunar-excursions",
+          "target": "lunar-surface-safety",
+          "type": "REQUIRES"
+        }
+      ],
+      "sources": [
+        "company-overview",
+        "lunar-itinerary",
+        "lunar-training-policy"
+      ]
+    }
+  },
+  "failure_behavior": "Reject invalid, unreviewed, mismatched or stale requests without any persisted changes; application deferred"
+}

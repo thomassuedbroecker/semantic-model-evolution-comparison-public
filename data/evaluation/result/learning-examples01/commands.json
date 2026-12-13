@@ -1,0 +1,33 @@
+{
+  "steps": [
+    {
+      "source": "docs/labs/02-ontology-patch.md",
+      "command": [
+        ".venv/bin/python",
+        "-"
+      ],
+      "environment": {
+        "PYTHONPATH": "code/applications"
+      },
+      "stdin": "import json\nfrom copy import deepcopy\nfrom pathlib import Path\nfrom common.model import patch_report\np = Path('code/data')\nold = json.loads((p/'ontologies/1.0.0.json').read_text())\nnew = json.loads((p/'ontologies/1.0.1.json').read_text())\ndata = json.loads((p/'states/S1.json').read_text())\nprint('documentation patch:', patch_report(old, new, [data]))\nbad = deepcopy(new)\nbad['entities']['Service']['properties']['description']['required'] = True\nprint('required-property counterexample:', patch_report(old, bad, [data]))",
+      "exit_status": 0,
+      "stdout": "documentation patch: {'is_patch': True, 'machine_contract_unchanged': True, 'fixture_failures': [], 'fixtures_checked': 1, 'meaning_review': 'pending'}\nrequired-property counterexample: {'is_patch': False, 'machine_contract_unchanged': False, 'fixture_failures': [{'fixture': 0, 'error': 'Missing required property: description'}], 'fixtures_checked': 1, 'meaning_review': 'pending'}\n",
+      "stderr": ""
+    },
+    {
+      "source": "docs/labs/03-minor-ontology-change.md",
+      "command": [
+        ".venv/bin/python",
+        "-"
+      ],
+      "environment": {
+        "PYTHONPATH": "code/applications"
+      },
+      "stdin": "import json\nfrom pathlib import Path\nfrom common.model import validate, ValidationError\np = Path('code/data')\ntry:\n    validate(json.loads((p/'ontologies/1.0.1.json').read_text()),\n             json.loads((p/'states/S3.json').read_text()))\nexcept ValidationError as error:\n    print(type(error).__name__, str(error))\nelse:\n    raise AssertionError('Old ontology incorrectly accepted new vocabulary')",
+      "exit_status": 0,
+      "stdout": "ValidationError Undeclared record type\n",
+      "stderr": ""
+    }
+  ],
+  "exit_status": 0
+}

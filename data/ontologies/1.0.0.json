@@ -1,0 +1,86 @@
+{
+  "version": "1.0.0",
+  "description": "Baseline company services and destinations.",
+  "entities": {
+    "Company": {
+      "schema_version": "1.0.0",
+      "properties": {
+        "name": {
+          "type": "string",
+          "required": true,
+          "nullable": false
+        },
+        "description": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        }
+      }
+    },
+    "Service": {
+      "schema_version": "1.0.0",
+      "properties": {
+        "name": {
+          "type": "string",
+          "required": true,
+          "nullable": false
+        },
+        "description": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        }
+      }
+    },
+    "Destination": {
+      "schema_version": "1.0.0",
+      "properties": {
+        "name": {
+          "type": "string",
+          "required": true,
+          "nullable": false
+        },
+        "description": {
+          "type": "string",
+          "required": false,
+          "nullable": true
+        }
+      }
+    }
+  },
+  "relationships": {
+    "OFFERS": {
+      "schema_version": "1.0.0",
+      "source": "Company",
+      "target": "Service",
+      "description": "Company offers service.",
+      "properties": {
+        "confirmed": {
+          "type": "boolean",
+          "required": true,
+          "nullable": false
+        }
+      }
+    },
+    "VISITS": {
+      "schema_version": "1.0.0",
+      "source": "Service",
+      "target": "Destination",
+      "description": "Service visits destination.",
+      "properties": {
+        "confirmed": {
+          "type": "boolean",
+          "required": true,
+          "nullable": false
+        }
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "entity_type": "Service",
+      "incoming": "OFFERS",
+      "minimum": 1
+    }
+  ]
+}

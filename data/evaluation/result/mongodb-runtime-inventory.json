@@ -1,0 +1,129 @@
+{
+  "python": "3.14.2",
+  "drivers": {
+    "neo4j": "6.4.0",
+    "pytz": "2026.6",
+    "pymongo": "4.20.2",
+    "dnspython": "2.9.2"
+  },
+  "docker": "29.9.2",
+  "compose": "Docker Compose version v5.7.0",
+  "image": "mongo:8.0.17",
+  "image_digests": [
+    "mongo@sha256:9814652e33f0cf8b9fddea8b46dfc9d8e19b130dcfdd7b510ca58bb0d40c8b71"
+  ],
+  "server": {
+    "version": "8.0.17",
+    "gitVersion": "b20e43625b72f4bb43cc15107f80ac966ae13b6d",
+    "modules": []
+  },
+  "replica_set": {
+    "setName": "rs0",
+    "hosts": [
+      "localhost:48017"
+    ],
+    "primary": "localhost:48017",
+    "isWritablePrimary": true
+  },
+  "sources": {
+    "image": "https://hub.docker.com/_/mongo",
+    "compatibility": "https://www.mongodb.com/docs/drivers/compatibility/?driver-language=python&python-driver-framework=pymongo",
+    "pymongo": "https://pypi.org/pypi/pymongo/4.20.2/json",
+    "dnspython": "https://pypi.org/pypi/dnspython/2.9.2/json",
+    "server_license": "https://github.com/mongodb/mongo/blob/r8.0.17/LICENSE-Community.txt",
+    "server_notices": "https://github.com/mongodb/mongo/blob/r8.0.17/README.third_party.md",
+    "replica_set": "https://www.mongodb.com/docs/v8.0/tutorial/deploy-replica-set-for-testing/"
+  },
+  "notices": {
+    "third_party/pymongo-4.20.2/LICENSE": {
+      "source": "pymongo-4.20.2.dist-info/licenses/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "modifications": "none"
+    },
+    "third_party/dnspython-2.9.2/LICENSE": {
+      "source": "dnspython-2.9.2.dist-info/licenses/LICENSE",
+      "sha256": "c3ea3ff5654b329c19d3bc5f7481af623c3dded4a6145585499f843ad3d741cd",
+      "modifications": "none"
+    },
+    "third_party/mongodb-8.0.17/LICENSE-Community.txt": {
+      "source": "mongodb/mongo r8.0.17/LICENSE-Community.txt",
+      "sha256": "09d99ca61eb07873d5334077acba22c33e7f7d0a9fa08c92734e0ac8430d6e27",
+      "modifications": "none"
+    },
+    "third_party/mongodb-8.0.17/README.third_party.md": {
+      "source": "mongodb/mongo r8.0.17/README.third_party.md",
+      "sha256": "02aac1f4b8a784e394b49eae23cf10b797e45a7b220145a3b650dcb534d40b77",
+      "modifications": "none"
+    },
+    "third_party/mongodb-8.0.17/copyright": {
+      "source": "/usr/share/doc/mongodb-org-server/copyright in mongo:8.0.17",
+      "sha256": "f650d14ccf7865b7a4057254d4b2cc4d83b95258959f14acc03de97f7592f27e",
+      "modifications": "none"
+    }
+  },
+  "human_review": "pending",
+  "limits": [
+    "No complete image SBOM/security scan",
+    "Server SSPL is separate from project Apache-2.0",
+    "No runtime source copied into application code"
+  ],
+  "pymongo": {
+    "version": "4.20.2",
+    "requires_python": ">=3.11",
+    "license_expression": "Apache-2.0",
+    "license": null,
+    "requires_dist": [
+      "dnspython<3.0.0,>=2.7.0",
+      "pymongo-auth-aws<2.0.0,>=1.3.0; extra == 'aws'",
+      "furo==2025.12.19; extra == 'docs'",
+      "readthedocs-sphinx-search~=0.3; extra == 'docs'",
+      "sphinx-autobuild>=2024.10.3; extra == 'docs'",
+      "sphinx-rtd-theme<4,>=3.1.0; extra == 'docs'",
+      "sphinx<9,>=5.3; extra == 'docs'",
+      "sphinxcontrib-shellcheck<2,>=1.1.2; extra == 'docs'",
+      "certifi>=2023.7.22; (os_name == 'nt' or sys_platform == 'darwin') and extra == 'encryption'",
+      "pymongo-auth-aws<2.0.0,>=1.3.0; extra == 'encryption'",
+      "pymongocrypt<2.0.0,>=1.21.0; extra == 'encryption'",
+      "pykerberos>=1.2.4; (os_name != 'nt') and extra == 'gssapi'",
+      "winkerberos>=0.12.2; (os_name == 'nt') and extra == 'gssapi'",
+      "certifi>=2023.7.22; (os_name == 'nt' or sys_platform == 'darwin') and extra == 'ocsp'",
+      "cryptography>=47.0.0; extra == 'ocsp'",
+      "pyopenssl>=26.2.0; extra == 'ocsp'",
+      "requests<3.0,>=2.23.0; extra == 'ocsp'",
+      "service-identity>=24.2.0; extra == 'ocsp'",
+      "python-snappy>=0.7.3; extra == 'snappy'",
+      "importlib-metadata>=7.0; (python_version < '3.13') and extra == 'test'",
+      "pytest-asyncio>=0.24.0; extra == 'test'",
+      "pytest>=8.2; extra == 'test'",
+      "backports-zstd>=1.0.0; (python_version < '3.14') and extra == 'zstd'"
+    ]
+  },
+  "dnspython": {
+    "version": "2.9.2",
+    "requires_python": ">=3.11",
+    "license_expression": "ISC",
+    "license": null,
+    "requires_dist": [
+      "black>=26.5 ; extra == 'dev'",
+      "coverage>=7.15 ; extra == 'dev'",
+      "hypercorn>=0.18.0 ; extra == 'dev'",
+      "pyright>=1.1.411 ; extra == 'dev'",
+      "pytest>=9.1 ; extra == 'dev'",
+      "pytest-cov>=7.1 ; extra == 'dev'",
+      "quart-trio>=0.12.0 ; extra == 'dev'",
+      "ruff>=0.16.0 ; extra == 'dev'",
+      "sphinx>=9.1.0 ; python_full_version >= '3.12' and extra == 'dev'",
+      "sphinx-rtd-theme>=3.1.0 ; python_full_version >= '3.12' and extra == 'dev'",
+      "trustme>=1.2.1 ; extra == 'dev'",
+      "ty>=0.0.85 ; extra == 'dev'",
+      "cryptography>=50 ; extra == 'dnssec'",
+      "httpcore2>=2.13 ; extra == 'doh'",
+      "httpx2>=2.13 ; extra == 'doh'",
+      "h2>=4.4 ; extra == 'doh'",
+      "aioquic>=1.3.0 ; extra == 'doq'",
+      "idna>=3.20 ; extra == 'idna'",
+      "trio>=0.34 ; extra == 'trio'",
+      "wmi>=1.5.1 ; sys_platform == 'win32' and extra == 'wmi'"
+    ]
+  }
+}

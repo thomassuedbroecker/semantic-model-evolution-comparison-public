@@ -1,0 +1,169 @@
+{
+  "exit_status": 1,
+  "steps": [
+    {
+      "command": [
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/.venv/bin/python",
+        "code/automations/learning-runner.py",
+        "commit",
+        "--instance",
+        "learning01",
+        "--port-offset",
+        "9000",
+        "--backend",
+        "mongodb",
+        "--report",
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/docs/evaluation/learning-mongodb01/S0.json",
+        "--state",
+        "S0",
+        "--expected-parent",
+        "S-empty"
+      ],
+      "expected_exit": 0,
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/.venv/bin/python",
+        "code/automations/learning-runner.py",
+        "commit",
+        "--instance",
+        "learning01",
+        "--port-offset",
+        "9000",
+        "--backend",
+        "mongodb",
+        "--report",
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/docs/evaluation/learning-mongodb01/S1.json",
+        "--state",
+        "S1",
+        "--expected-parent",
+        "S0"
+      ],
+      "expected_exit": 0,
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/.venv/bin/python",
+        "code/automations/learning-runner.py",
+        "commit",
+        "--instance",
+        "learning01",
+        "--port-offset",
+        "9000",
+        "--backend",
+        "mongodb",
+        "--report",
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/docs/evaluation/learning-mongodb01/replay.json",
+        "--state",
+        "S1",
+        "--expected-parent",
+        "S1"
+      ],
+      "expected_exit": 0,
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/.venv/bin/python",
+        "code/automations/learning-runner.py",
+        "commit",
+        "--instance",
+        "learning01",
+        "--port-offset",
+        "9000",
+        "--backend",
+        "mongodb",
+        "--report",
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/docs/evaluation/learning-mongodb01/S2.json",
+        "--state",
+        "S2",
+        "--expected-parent",
+        "S1"
+      ],
+      "expected_exit": 0,
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/.venv/bin/python",
+        "code/automations/learning-runner.py",
+        "commit",
+        "--instance",
+        "learning01",
+        "--port-offset",
+        "9000",
+        "--backend",
+        "mongodb",
+        "--report",
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/docs/evaluation/learning-mongodb01/S3.json",
+        "--state",
+        "S3",
+        "--expected-parent",
+        "S2"
+      ],
+      "expected_exit": 0,
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/.venv/bin/python",
+        "code/automations/learning-runner.py",
+        "plan",
+        "--instance",
+        "learning01",
+        "--port-offset",
+        "9000",
+        "--backend",
+        "mongodb",
+        "--report",
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/docs/evaluation/learning-mongodb01/plan.json"
+      ],
+      "expected_exit": 0,
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/.venv/bin/python",
+        "code/automations/learning-runner.py",
+        "commit",
+        "--instance",
+        "learning01",
+        "--port-offset",
+        "9000",
+        "--backend",
+        "mongodb",
+        "--report",
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/docs/evaluation/learning-mongodb01/S4.json",
+        "--state",
+        "S4",
+        "--expected-parent",
+        "S3"
+      ],
+      "expected_exit": 0,
+      "exit_status": 0
+    },
+    {
+      "command": [
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/.venv/bin/python",
+        "code/automations/learning-runner.py",
+        "restart",
+        "--instance",
+        "learning01",
+        "--port-offset",
+        "9000",
+        "--backend",
+        "mongodb",
+        "--report",
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/docs/evaluation/learning-mongodb01/restart.json"
+      ],
+      "expected_exit": 0,
+      "exit_status": 1
+    },
+    {
+      "failure": "restart"
+    }
+  ],
+  "scope": "MongoDB only; not both-backend reproduction"
+}

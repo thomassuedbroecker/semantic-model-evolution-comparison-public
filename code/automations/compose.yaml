@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0
+services:
+  neo4j:
+    image: neo4j:5.26.0-community@sha256:5a015e53de1895e7eee1574ae0325cf8c4b89587222778108c594bdd45a474b5
+    ports:
+      - "127.0.0.1:${NEO4J_BOLT_PORT:-17687}:7687"
+      - "127.0.0.1:${NEO4J_HTTP_PORT:-17474}:7474"
+    environment:
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?Set NEO4J_PASSWORD}"
+      # Advertise the host-side Bolt port so Neo4j Browser's default connect URL works.
+      NEO4J_server_bolt_advertised__address: "localhost:${NEO4J_BOLT_PORT:-17687}"
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    volumes:
+      - neo4j-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:7474 || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+      start_period: 15s
+    restart: unless-stopped
+  mongodb:
+    profiles: [mongodb]
+    image: mongo:8.0.17@sha256:9814652e33f0cf8b9fddea8b46dfc9d8e19b130dcfdd7b510ca58bb0d40c8b71
+    entrypoint: ["/bin/sh", "/lab/mongo-entrypoint.sh"]
+    ports:
+      - "127.0.0.1:${MONGODB_PORT:-37017}:${MONGODB_PORT:-37017}"
+    environment:
+      MONGODB_PORT: ${MONGODB_PORT:-37017}
+      MONGO_INITDB_ROOT_USERNAME: ${MONGODB_USER:-lab}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGODB_PASSWORD:-}
+    volumes:
+      - mongodb-data:/data/db
+      - mongodb-config:/data/configdb
+      - ./mongo-entrypoint.sh:/lab/mongo-entrypoint.sh:ro
+      - ./mongo-health.js:/lab/mongo-health.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--nodb", "/lab/mongo-health.js"]
+      interval: 3s
+      timeout: 30s
+      retries: 60
+      start_period: 15s
+    restart: unless-stopped
+volumes:
+  mongodb-data:
+  mongodb-config:
+  neo4j-data:

@@ -1,0 +1,45 @@
+{
+  "exit_status": 1,
+  "steps": [
+    {
+      "name": "start",
+      "command": [
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/.venv/bin/python",
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/code/automations/learning-runner.py",
+        "start",
+        "--instance",
+        "learning01",
+        "--port-offset",
+        "9000",
+        "--report",
+        "docs/evaluation/learning-sequence01/start.json"
+      ],
+      "expected_exit": 0,
+      "exit_status": 0
+    },
+    {
+      "name": "S0",
+      "command": [
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/.venv/bin/python",
+        "/Users/thomassuedbroecker/Documents/dev/various_ides/semantic-model-evolution-comparison/code/automations/learning-runner.py",
+        "commit",
+        "--instance",
+        "learning01",
+        "--port-offset",
+        "9000",
+        "--report",
+        "docs/evaluation/learning-sequence01/S0.json",
+        "--state",
+        "S0",
+        "--expected-parent",
+        "S-empty"
+      ],
+      "expected_exit": 0,
+      "exit_status": 1
+    },
+    {
+      "failure": "AssertionError: S0 unexpected exit"
+    }
+  ],
+  "limits": "Sequential per-store commits; no cross-store atomicity. Full regression is separate."
+}

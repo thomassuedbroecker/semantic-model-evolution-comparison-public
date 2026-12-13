@@ -1,0 +1,45 @@
+test_AT001_REQ001_explicit_exports (test_common.CommonContract.test_AT001_REQ001_explicit_exports) ... ok
+test_AT001_REQ001_fixture_query_oracles (test_common.CommonContract.test_AT001_REQ001_fixture_query_oracles) ... ok
+test_AT002_REQ002_invalid_batch_cases (test_common.CommonContract.test_AT002_REQ002_invalid_batch_cases) ... ok
+test_AT002_REQ002_invalid_ontology (test_common.CommonContract.test_AT002_REQ002_invalid_ontology) ... ok
+test_AT002_REQ002_typed_property_rules (test_common.CommonContract.test_AT002_REQ002_typed_property_rules) ... ok
+test_AT003_REQ003_content_change (test_common.CommonContract.test_AT003_REQ003_content_change) ... ok
+test_AT003_REQ003_order_independent_noop (test_common.CommonContract.test_AT003_REQ003_order_independent_noop) ... ok
+test_AT004_REQ004_counterexample_blocks_patch (test_common.CommonContract.test_AT004_REQ004_counterexample_blocks_patch) ... ok
+test_AT004_REQ004_patch_dimensions (test_common.CommonContract.test_AT004_REQ004_patch_dimensions) ... ok
+test_AT004_REQ004_unexercised_rule_change_blocks_patch (test_common.CommonContract.test_AT004_REQ004_unexercised_rule_change_blocks_patch) ... ok
+test_AT007_REQ007_complete_manifest_regression (test_common.CommonContract.test_AT007_REQ007_complete_manifest_regression) ... ok
+test_AT007_REQ007_immutable_detached_snapshot (test_common.CommonContract.test_AT007_REQ007_immutable_detached_snapshot) ... ok
+test_AT007_REQ007_schema_binding_independent_of_content (test_common.CommonContract.test_AT007_REQ007_schema_binding_independent_of_content) ... ok
+test_AT009_REQ009_exact_canonical_values (test_common.CommonContract.test_AT009_REQ009_exact_canonical_values) ... ok
+test_AT009_REQ009_optional_null_differs_from_absence (test_common.CommonContract.test_AT009_REQ009_optional_null_differs_from_absence) ... ok
+test_AT005_REQ002_training_rules (test_common.CompatibleEvolution.test_AT005_REQ002_training_rules) ... ok
+test_AT005_REQ005_conservative_minor (test_common.CompatibleEvolution.test_AT005_REQ005_conservative_minor) ... ok
+test_all_counterexamples_invalid_and_fixture_unchanged (test_lab0_acceptance.Lab0CounterexampleTests.test_all_counterexamples_invalid_and_fixture_unchanged) ... ok
+test_explicit_state_selection (test_learning_runner.LearningRunnerTests.test_explicit_state_selection) ... ok
+test_inspection_failure_propagates (test_learning_runner.LearningRunnerTests.test_inspection_failure_propagates) ... ok
+test_lifecycle_failure_saved_and_nonzero (test_learning_runner.LearningRunnerTests.test_lifecycle_failure_saved_and_nonzero) ... RuntimeError: Container lifecycle failed; see lifecycle stderr
+ok
+test_reader_review_dir_is_used_and_restored (test_learning_runner.LearningRunnerTests.test_reader_review_dir_is_used_and_restored) ... ok
+test_review_rejection_propagates (test_learning_runner.LearningRunnerTests.test_review_rejection_propagates) ... ok
+test_stale_parent_and_skipped_lab_reject_before_planning (test_learning_runner.LearningRunnerTests.test_stale_parent_and_skipped_lab_reject_before_planning) ... ok
+test_AT006_deterministic_transform_and_oracles (test_migration.MajorPlanning.test_AT006_deterministic_transform_and_oracles) ... ok
+test_AT006_endpoint_no_automatic_transformation (test_migration.MajorPlanning.test_AT006_endpoint_no_automatic_transformation) ... ok
+test_AT006_exact_impact_oracles (test_migration.MajorPlanning.test_AT006_exact_impact_oracles) ... ok
+test_AT007_query_capabilities (test_migration.MajorPlanning.test_AT007_query_capabilities) ... ok
+test_AT008_concrete_review_resolution (test_migration.MajorPlanning.test_AT008_concrete_review_resolution) ... ok
+test_AT008_replanning_invalidates_binding (test_migration.MajorPlanning.test_AT008_replanning_invalidates_binding) ... ok
+test_AT008_transformation_change_invalidates_saved_review (test_migration.MajorPlanning.test_AT008_transformation_change_invalidates_saved_review) ... ok
+test_AT006_valid_review_builds_exact_result_and_report (test_migration_application.MajorApplication.test_AT006_valid_review_builds_exact_result_and_report) ... ok
+test_AT008_exact_replay_and_stale_or_changed_result (test_migration_application.MajorApplication.test_AT008_exact_replay_and_stale_or_changed_result) ... ok
+test_AT008_replay_revalidates_review_and_transformation (test_migration_application.MajorApplication.test_AT008_replay_revalidates_review_and_transformation) ... ok
+test_AT008_saved_output_tampering_is_not_trusted (test_migration_application.MajorApplication.test_AT008_saved_output_tampering_is_not_trusted) ... ok
+test_existing_report_rejected_before_tests (test_offline_runner.OfflineEvidence.test_existing_report_rejected_before_tests) ... usage: check_offline.py [-h] [--report REPORT]
+check_offline.py: error: Report already exists; choose a fresh path
+ok
+test_fresh_nested_report_excludes_evaluation_from_fixture_hashes (test_offline_runner.OfflineEvidence.test_fresh_nested_report_excludes_evaluation_from_fixture_hashes) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.123s
+
+OK

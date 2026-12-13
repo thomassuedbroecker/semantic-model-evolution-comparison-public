@@ -1,0 +1,197 @@
+{
+  "command": "code/automations/inspect-regression-runtime.py --instance regression02 --report docs/evaluation/regression-runtime.json",
+  "checks": [
+    {
+      "name": "neo4j container exact Compose pin",
+      "actual": "neo4j:5.26.0-community@sha256:5a015e53de1895e7eee1574ae0325cf8c4b89587222778108c594bdd45a474b5",
+      "expected": "neo4j:5.26.0-community@sha256:5a015e53de1895e7eee1574ae0325cf8c4b89587222778108c594bdd45a474b5",
+      "result": "PASS",
+      "ids": [
+        "AT-010",
+        "AT-013"
+      ]
+    },
+    {
+      "name": "neo4j container exact local image content",
+      "actual": "sha256:5a015e53de1895e7eee1574ae0325cf8c4b89587222778108c594bdd45a474b5",
+      "expected": "sha256:5a015e53de1895e7eee1574ae0325cf8c4b89587222778108c594bdd45a474b5",
+      "result": "PASS",
+      "ids": [
+        "AT-010",
+        "AT-013"
+      ]
+    },
+    {
+      "name": "mongodb container exact Compose pin",
+      "actual": "mongo:8.0.17@sha256:9814652e33f0cf8b9fddea8b46dfc9d8e19b130dcfdd7b510ca58bb0d40c8b71",
+      "expected": "mongo:8.0.17@sha256:9814652e33f0cf8b9fddea8b46dfc9d8e19b130dcfdd7b510ca58bb0d40c8b71",
+      "result": "PASS",
+      "ids": [
+        "AT-010",
+        "AT-013"
+      ]
+    },
+    {
+      "name": "mongodb container exact local image content",
+      "actual": "sha256:9814652e33f0cf8b9fddea8b46dfc9d8e19b130dcfdd7b510ca58bb0d40c8b71",
+      "expected": "sha256:9814652e33f0cf8b9fddea8b46dfc9d8e19b130dcfdd7b510ca58bb0d40c8b71",
+      "result": "PASS",
+      "ids": [
+        "AT-010",
+        "AT-013"
+      ]
+    },
+    {
+      "name": "pinned image notice matches third_party/neo4j-5.26.0-community/LICENSE.txt",
+      "actual": "a27565f141354ee9f8ece5c579f35706ef560353a95103b1ec33dd03cffd90ea",
+      "expected": "a27565f141354ee9f8ece5c579f35706ef560353a95103b1ec33dd03cffd90ea",
+      "result": "PASS",
+      "ids": [
+        "AT-010",
+        "AT-013"
+      ]
+    },
+    {
+      "name": "pinned image notice matches third_party/neo4j-5.26.0-community/LICENSES.txt",
+      "actual": "b96887c9482e8cf9d300444555fc0a88c8a006c277018e078b35846040661cee",
+      "expected": "b96887c9482e8cf9d300444555fc0a88c8a006c277018e078b35846040661cee",
+      "result": "PASS",
+      "ids": [
+        "AT-010",
+        "AT-013"
+      ]
+    },
+    {
+      "name": "pinned image notice matches third_party/neo4j-5.26.0-community/NOTICE.txt",
+      "actual": "33927821d1949b7862f71cddcb4736d74428648522f21aec16168353339274e6",
+      "expected": "33927821d1949b7862f71cddcb4736d74428648522f21aec16168353339274e6",
+      "result": "PASS",
+      "ids": [
+        "AT-010",
+        "AT-013"
+      ]
+    },
+    {
+      "name": "pinned image notice matches third_party/mongodb-8.0.17/copyright",
+      "actual": "f650d14ccf7865b7a4057254d4b2cc4d83b95258959f14acc03de97f7592f27e",
+      "expected": "f650d14ccf7865b7a4057254d4b2cc4d83b95258959f14acc03de97f7592f27e",
+      "result": "PASS",
+      "ids": [
+        "AT-010",
+        "AT-013"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "semantic-evolution-parity-regression02-neo4j-1",
+        "--format",
+        "{\"pin\":{{json .Config.Image}},\"image_id\":{{json .Image}}}"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "d19bc3688bf2dcf45ac253821a3c968000e0ef0c939f8cdc70bb8c1afbdad374",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "image",
+        "inspect",
+        "neo4j:5.26.0-community@sha256:5a015e53de1895e7eee1574ae0325cf8c4b89587222778108c594bdd45a474b5",
+        "--format",
+        "{{.Id}}"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "a1661a75fac66d078219cadd2a1a5376ba5a349ac8721fa28ed049e3cf8d3fe6",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "inspect",
+        "semantic-evolution-parity-regression02-mongodb-1",
+        "--format",
+        "{\"pin\":{{json .Config.Image}},\"image_id\":{{json .Image}}}"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "a72012a28f3115a00e96b40f8c551d1f70c0bb73ed75e0b91ed8f330161dc396",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "image",
+        "inspect",
+        "mongo:8.0.17@sha256:9814652e33f0cf8b9fddea8b46dfc9d8e19b130dcfdd7b510ca58bb0d40c8b71",
+        "--format",
+        "{{.Id}}"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "9526a5f4e5616f69dbb696738df2a736ae7d59ff55c2274a11d834c0d6105dc6",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "cat",
+        "neo4j:5.26.0-community@sha256:5a015e53de1895e7eee1574ae0325cf8c4b89587222778108c594bdd45a474b5",
+        "/var/lib/neo4j/LICENSE.txt"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "a27565f141354ee9f8ece5c579f35706ef560353a95103b1ec33dd03cffd90ea",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "cat",
+        "neo4j:5.26.0-community@sha256:5a015e53de1895e7eee1574ae0325cf8c4b89587222778108c594bdd45a474b5",
+        "/var/lib/neo4j/LICENSES.txt"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "b96887c9482e8cf9d300444555fc0a88c8a006c277018e078b35846040661cee",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "cat",
+        "neo4j:5.26.0-community@sha256:5a015e53de1895e7eee1574ae0325cf8c4b89587222778108c594bdd45a474b5",
+        "/var/lib/neo4j/NOTICE.txt"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "33927821d1949b7862f71cddcb4736d74428648522f21aec16168353339274e6",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--entrypoint",
+        "cat",
+        "mongo:8.0.17@sha256:9814652e33f0cf8b9fddea8b46dfc9d8e19b130dcfdd7b510ca58bb0d40c8b71",
+        "/usr/share/doc/mongodb-org-server/copyright"
+      ],
+      "exit_status": 0,
+      "stdout_sha256": "f650d14ccf7865b7a4057254d4b2cc4d83b95258959f14acc03de97f7592f27e",
+      "stderr": ""
+    }
+  ],
+  "human_review": "pending",
+  "full_image_sbom": "not generated",
+  "license_scan": "not run",
+  "exit_status": 0
+}

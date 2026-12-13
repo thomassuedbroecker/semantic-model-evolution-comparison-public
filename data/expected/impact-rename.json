@@ -1,0 +1,184 @@
+{
+  "structures": {
+    "entities": {},
+    "relationships": {
+      "TRAVELS_TO": {
+        "before": null,
+        "after": {
+          "schema_version": "1.0.0",
+          "source": "Service",
+          "target": "Destination",
+          "description": "The service itinerary includes the destination; this does not assert permanent presence.",
+          "properties": {
+            "confirmed": {
+              "type": "boolean",
+              "required": true,
+              "nullable": false
+            }
+          }
+        }
+      },
+      "VISITS": {
+        "before": {
+          "schema_version": "1.0.0",
+          "source": "Service",
+          "target": "Destination",
+          "description": "The service itinerary includes the destination; this does not assert permanent presence.",
+          "properties": {
+            "confirmed": {
+              "type": "boolean",
+              "required": true,
+              "nullable": false
+            }
+          }
+        },
+        "after": null
+      }
+    }
+  },
+  "facts": [
+    {
+      "id": "lunar-itinerary:lunar-excursions:VISITS:moon",
+      "type": "VISITS",
+      "source": "lunar-excursions",
+      "target": "moon",
+      "properties": {
+        "confirmed": true
+      },
+      "owners": [
+        "lunar-itinerary"
+      ]
+    }
+  ],
+  "entities": [
+    {
+      "id": "lunar-excursions",
+      "type": "Service",
+      "properties": {
+        "name": "Lunar Excursions"
+      },
+      "owners": [
+        "company-overview",
+        "lunar-itinerary",
+        "lunar-training-policy"
+      ]
+    },
+    {
+      "id": "moon",
+      "type": "Destination",
+      "properties": {
+        "name": "Moon"
+      },
+      "owners": [
+        "lunar-itinerary"
+      ]
+    }
+  ],
+  "direct_entity_ids": [],
+  "dependencies": [],
+  "queries": {
+    "company_destinations": {
+      "start": "galaxium",
+      "path": [
+        "OFFERS",
+        "VISITS"
+      ],
+      "columns": [
+        "id",
+        "name"
+      ],
+      "duplicates": "preserve"
+    }
+  },
+  "owners": [
+    "company-overview",
+    "lunar-itinerary",
+    "lunar-training-policy"
+  ],
+  "local_schemas": {
+    "entities": {
+      "Destination": {
+        "before": {
+          "schema_version": "1.0.0",
+          "properties": {
+            "name": {
+              "type": "string",
+              "required": true,
+              "nullable": false
+            },
+            "description": {
+              "type": "string",
+              "required": false,
+              "nullable": true
+            }
+          }
+        },
+        "after": {
+          "schema_version": "1.0.0",
+          "properties": {
+            "name": {
+              "type": "string",
+              "required": true,
+              "nullable": false
+            },
+            "description": {
+              "type": "string",
+              "required": false,
+              "nullable": true
+            }
+          }
+        }
+      },
+      "Service": {
+        "before": {
+          "schema_version": "1.0.0",
+          "properties": {
+            "name": {
+              "type": "string",
+              "required": true,
+              "nullable": false
+            },
+            "description": {
+              "type": "string",
+              "required": false,
+              "nullable": true
+            }
+          }
+        },
+        "after": {
+          "schema_version": "1.0.0",
+          "properties": {
+            "name": {
+              "type": "string",
+              "required": true,
+              "nullable": false
+            },
+            "description": {
+              "type": "string",
+              "required": false,
+              "nullable": true
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "VISITS": {
+        "before": {
+          "schema_version": "1.0.0",
+          "source": "Service",
+          "target": "Destination",
+          "description": "The service itinerary includes the destination; this does not assert permanent presence.",
+          "properties": {
+            "confirmed": {
+              "type": "boolean",
+              "required": true,
+              "nullable": false
+            }
+          }
+        },
+        "after": null
+      }
+    }
+  }
+}

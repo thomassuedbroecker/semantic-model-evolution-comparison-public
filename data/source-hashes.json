@@ -1,0 +1,17 @@
+{
+  "revision": "42243f927d5ef05964766bfb9914bcb3bd03f0cd",
+  "sha256": {
+    "data/documents/company.json": "96e79169400ecfcb83729ba84be90faa9a74e3fabb16b3c310ca288e5e85774b",
+    "data/documents/lunar.json": "1b3646857263afcbf70117c1ac8c5e8470d583ec390121d8d5fec7a9458d2ece",
+    "data/scenarios/new-service/documents/company.json": "9da4b06b928f6d77495d3121f5d0a4bf4981760dbf0d0f0c618c668821ae57c8",
+    "data/scenarios/new-service/documents/lunar.json": "1b3646857263afcbf70117c1ac8c5e8470d583ec390121d8d5fec7a9458d2ece",
+    "data/ontologies/v2.json": "ac88b165cef94f65d0433b104e865277f10baddbffd0e5df9891c209a0a7ac57",
+    "data/scenarios/training-requirement/candidates/training.json": "95176851665f770e5cd1c556c0907a1ebadff34518ef6ceda53a5b25b1c4463e",
+    "data/scenarios/training-requirement/v1-passage/training.json": "0764c006b081bbf4fd8f223983137d0dfc8a40a95cb546acfb9bac9cc1fa0135",
+    "data/scenarios/training-requirement/lunar-training-policy.md": "5dac6734e8a8f6bf3522914ef558bfc9f741aecc0ae7206932ec190cdd3d9511",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "e0fef8546b994e1f81543857eb48d7762a70844c48045a907391f5de390510eb",
+    "data/scenarios/breaking-change/v3-breaking.json": "7d8aa1182edb24ef6ae75a3ea039621bf44891218ee601e0256ada94f42d6506",
+    "labs/09-breaking-ontology-change.md": "f6119d5d1036239797da0b263ff1c44814a652fc98b89df2b25686eb19a7ecb3"
+  }
+}

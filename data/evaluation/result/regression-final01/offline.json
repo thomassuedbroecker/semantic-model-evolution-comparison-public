@@ -1,0 +1,425 @@
+{
+  "command": "./code/automations/test-offline.sh --report docs/evaluation/regression-final01/offline.json",
+  "python": "3.14.2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "tests_run": 27,
+  "success": true,
+  "exit_status": 0,
+  "failures": [],
+  "errors": [],
+  "skipped_offline_tests": [],
+  "not_executed": [
+    "Neo4j acceptance",
+    "MongoDB acceptance",
+    "restart/history persistence",
+    "transaction rollback/stale parent",
+    "S4 migration"
+  ],
+  "runtime_dependencies": "Offline tests use Python standard library only; pinned backend runtime tested separately",
+  "upstream_revision": "42243f927d5ef05964766bfb9914bcb3bd03f0cd",
+  "project_git_revision": null,
+  "fixture_sha256": {
+    "code/data/expected/S0-queries.json": "a5072b0123fd5efb15dc91cbb5829e70ca97a0104437797a251466aeedde7591",
+    "code/data/expected/S0.json": "110e864709cef9f8b05e61d595b1ea2012e6c9e1d2e00df99d48aba6abf2adf6",
+    "code/data/expected/S1-queries.json": "b3e463826d56cd8065c207d83e17e8a67d600e13e992a18837568cfeb12d73b1",
+    "code/data/expected/S1.json": "8d3420bb9bf09a0cd164de7375e6c17e409747ef72d2899e896d7a0721aba254",
+    "code/data/expected/S2-queries.json": "b3e463826d56cd8065c207d83e17e8a67d600e13e992a18837568cfeb12d73b1",
+    "code/data/expected/S2.json": "04e4197e9b7799ed80b4e938dd3fa53917f36d8ca0c8abbe50c3fb8eb1ec4687",
+    "code/data/expected/S3-queries.json": "5e55fd2f70e7d929e786e4d626f1712c95a0b8f39707c498d11a9d7f62935b9e",
+    "code/data/expected/S3.json": "39a0f11f467369fe3f6581e931febfbc697be1effb829300d884eae93ac9d137",
+    "code/data/expected/S4-queries.json": "980137c3ac16b34528c7bc2ea0938c9e0bdad94e9f875372884430e27c972587",
+    "code/data/expected/S4.json": "6724226355442de74e7d39851ad51c9dc97f87f8dc2b16bcf8b85eff21b38153",
+    "code/data/expected/impact-endpoint.json": "e9b26bc33d1998ce0c462e07af5af5be996eb5009b930b137f06bfe4e5a5d223",
+    "code/data/expected/impact-rename.json": "be7674173d662b37d1d39470a893d134fdfd318787136ec99feadc19785f9a05",
+    "code/data/ontologies/1.0.0.json": "b4c2dc354f3983eca3246deb8f14904e81fa703cb60bac4d3e99d6f92206ee51",
+    "code/data/ontologies/1.0.1.json": "475c8b3f59c3a2eb258898f1d52b7e8991f274223826c42e8ce6ecf834e4d471",
+    "code/data/ontologies/1.1.0.json": "8a2b938952f2100c067b98adb2fc48c6f49e382fe2eaf37e3ee1bf6e1fbf9f97",
+    "code/data/ontologies/2.0.0.json": "5b31d253cab1a905ede2c3d599c7799eda781e0bc232937743e5ac168ca2c650",
+    "code/data/proposals/upstream-endpoint-rejection.json": "a82c9ee1394e2490d259dc242324a507815a617fac7906432cf53f2ba80014d3",
+    "code/data/queries.json": "50f1691e808d10a150ead0ea816b0645d414dd3e11fdfe359285acfa84426f7b",
+    "code/data/source-hashes.json": "1472906e4a211f0d7ae95da20f7fb1b24be2cc97f7244067c2d7cf10400e43a1",
+    "code/data/states/S0.json": "743024c685263e886ea2c748b1723a371fe2d3c6de152a84a75a46155aee8193",
+    "code/data/states/S1.json": "a1c0e923160dd31d7896b78c218997f499f07120cba121bea07f6b5018988786",
+    "code/data/states/S2.json": "a1c0e923160dd31d7896b78c218997f499f07120cba121bea07f6b5018988786",
+    "code/data/states/S3.json": "ed2c96910a17bc6c692689409ccc5c98760fcb2021af06055de7a519aeb2e24f",
+    "code/data/states/S4.json": "150e735c2cbe1391d3bc9548d5ade29474bb6bc53f640c6ab6d98f57a87fb43d"
+  },
+  "fixture_catalog_sha256": "4d28dda479b90ac917d779d30e334ec0566e393ae563ee20458337464c4fc550",
+  "offline_manifests": {
+    "S0": {
+      "state_id": "eaaf20756319d8afcdb3affbf7997c88374afd1e2db7b1dbd7e1529de48e48ec",
+      "parent": null,
+      "ontology_version": "1.0.0",
+      "ontology_revision": "f25dad0b68f6153df9157eca5c4ba6130d4a92091d18f74f74b991357caad9e7",
+      "content_revision": "cf78c86e57d1083c56096aeba8fb340aa5dfa9158412e3dd359f6e29adeec430",
+      "local_schemas": [
+        [
+          "entities",
+          "Company",
+          "1.0.0"
+        ],
+        [
+          "entities",
+          "Destination",
+          "1.0.0"
+        ],
+        [
+          "entities",
+          "Service",
+          "1.0.0"
+        ],
+        [
+          "relationships",
+          "OFFERS",
+          "1.0.0"
+        ],
+        [
+          "relationships",
+          "VISITS",
+          "1.0.0"
+        ]
+      ],
+      "members": [
+        [
+          "entities",
+          "galaxium",
+          "49ab2a35120b182384ffa9dee03f587c3b47bb23d17abea9d0a8414921ae5730"
+        ],
+        [
+          "entities",
+          "lunar-excursions",
+          "4e11aa988474fac72cb55635ecbe2bc1b49dcb98083f33f1d7b13cce4361b3ed"
+        ],
+        [
+          "entities",
+          "moon",
+          "34b6699095a2ec70a14cbd354d74afa1f187917b5c871d2ce0ada1f29089a59e"
+        ],
+        [
+          "entities",
+          "orbital-flights",
+          "2b0e247347d1c302ef04f3a80610a94f0f52b9661b5643e0d3ff84a9eb2eff98"
+        ],
+        [
+          "entities",
+          "space-hotel-stays",
+          "15333b409523dd576925d98c0dde75e93f3ca0a66df72e6aad376222d40014e6"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:lunar-excursions",
+          "db324bb4fe265674dc32dc309bcd0c5cef1031a4990f0e239bb1b5722832f85f"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:orbital-flights",
+          "de372770dcaf58f80cd7a5440e44b21b7cd2cdf44a3984e70966c68b6439131f"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:space-hotel-stays",
+          "4a216c46ca4cbac12d31484d70a12e19ece373e265b9d45eeca9b45665b6e653"
+        ],
+        [
+          "relationships",
+          "lunar-itinerary:lunar-excursions:VISITS:moon",
+          "a1edf1e29f43b851d465494fc8f40c5472bb964216aa08d6f4b85cc2d58a4dcd"
+        ]
+      ]
+    },
+    "S1": {
+      "state_id": "76269b640a4d5dc55a725f42a7ef34b03a927fcbc9847d900bc034c46cf0db90",
+      "parent": "eaaf20756319d8afcdb3affbf7997c88374afd1e2db7b1dbd7e1529de48e48ec",
+      "ontology_version": "1.0.0",
+      "ontology_revision": "f25dad0b68f6153df9157eca5c4ba6130d4a92091d18f74f74b991357caad9e7",
+      "content_revision": "243a5ea7c7b3acbd8585285890d1ca4345b924f0f960e06c6691a9573857ab79",
+      "local_schemas": [
+        [
+          "entities",
+          "Company",
+          "1.0.0"
+        ],
+        [
+          "entities",
+          "Destination",
+          "1.0.0"
+        ],
+        [
+          "entities",
+          "Service",
+          "1.0.0"
+        ],
+        [
+          "relationships",
+          "OFFERS",
+          "1.0.0"
+        ],
+        [
+          "relationships",
+          "VISITS",
+          "1.0.0"
+        ]
+      ],
+      "members": [
+        [
+          "entities",
+          "galaxium",
+          "49ab2a35120b182384ffa9dee03f587c3b47bb23d17abea9d0a8414921ae5730"
+        ],
+        [
+          "entities",
+          "lunar-excursions",
+          "4e11aa988474fac72cb55635ecbe2bc1b49dcb98083f33f1d7b13cce4361b3ed"
+        ],
+        [
+          "entities",
+          "lunar-photography-tours",
+          "25050f6e7c661713704115377def33ebd1a90e552f1598548ffe12f08294d7fd"
+        ],
+        [
+          "entities",
+          "moon",
+          "34b6699095a2ec70a14cbd354d74afa1f187917b5c871d2ce0ada1f29089a59e"
+        ],
+        [
+          "entities",
+          "orbital-flights",
+          "2b0e247347d1c302ef04f3a80610a94f0f52b9661b5643e0d3ff84a9eb2eff98"
+        ],
+        [
+          "entities",
+          "space-hotel-stays",
+          "15333b409523dd576925d98c0dde75e93f3ca0a66df72e6aad376222d40014e6"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:lunar-excursions",
+          "db324bb4fe265674dc32dc309bcd0c5cef1031a4990f0e239bb1b5722832f85f"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:lunar-photography-tours",
+          "64b3d5ab08e5fac20e2aabc7756fe628ed9d7ff0be0c85f6eea2f0bc933d1784"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:orbital-flights",
+          "de372770dcaf58f80cd7a5440e44b21b7cd2cdf44a3984e70966c68b6439131f"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:space-hotel-stays",
+          "4a216c46ca4cbac12d31484d70a12e19ece373e265b9d45eeca9b45665b6e653"
+        ],
+        [
+          "relationships",
+          "lunar-itinerary:lunar-excursions:VISITS:moon",
+          "a1edf1e29f43b851d465494fc8f40c5472bb964216aa08d6f4b85cc2d58a4dcd"
+        ]
+      ]
+    },
+    "S2": {
+      "state_id": "51b228edf552bb6b9d1cd30c82ca8d88d323c46da4907d002f79fc024baec0e2",
+      "parent": "76269b640a4d5dc55a725f42a7ef34b03a927fcbc9847d900bc034c46cf0db90",
+      "ontology_version": "1.0.1",
+      "ontology_revision": "e7f3460aabcba0bdd0a5dbf7902eaa4d213b5fb694a37bff01e51e328d66a2d7",
+      "content_revision": "243a5ea7c7b3acbd8585285890d1ca4345b924f0f960e06c6691a9573857ab79",
+      "local_schemas": [
+        [
+          "entities",
+          "Company",
+          "1.0.0"
+        ],
+        [
+          "entities",
+          "Destination",
+          "1.0.0"
+        ],
+        [
+          "entities",
+          "Service",
+          "1.0.0"
+        ],
+        [
+          "relationships",
+          "OFFERS",
+          "1.0.0"
+        ],
+        [
+          "relationships",
+          "VISITS",
+          "1.0.0"
+        ]
+      ],
+      "members": [
+        [
+          "entities",
+          "galaxium",
+          "49ab2a35120b182384ffa9dee03f587c3b47bb23d17abea9d0a8414921ae5730"
+        ],
+        [
+          "entities",
+          "lunar-excursions",
+          "4e11aa988474fac72cb55635ecbe2bc1b49dcb98083f33f1d7b13cce4361b3ed"
+        ],
+        [
+          "entities",
+          "lunar-photography-tours",
+          "25050f6e7c661713704115377def33ebd1a90e552f1598548ffe12f08294d7fd"
+        ],
+        [
+          "entities",
+          "moon",
+          "34b6699095a2ec70a14cbd354d74afa1f187917b5c871d2ce0ada1f29089a59e"
+        ],
+        [
+          "entities",
+          "orbital-flights",
+          "2b0e247347d1c302ef04f3a80610a94f0f52b9661b5643e0d3ff84a9eb2eff98"
+        ],
+        [
+          "entities",
+          "space-hotel-stays",
+          "15333b409523dd576925d98c0dde75e93f3ca0a66df72e6aad376222d40014e6"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:lunar-excursions",
+          "db324bb4fe265674dc32dc309bcd0c5cef1031a4990f0e239bb1b5722832f85f"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:lunar-photography-tours",
+          "64b3d5ab08e5fac20e2aabc7756fe628ed9d7ff0be0c85f6eea2f0bc933d1784"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:orbital-flights",
+          "de372770dcaf58f80cd7a5440e44b21b7cd2cdf44a3984e70966c68b6439131f"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:space-hotel-stays",
+          "4a216c46ca4cbac12d31484d70a12e19ece373e265b9d45eeca9b45665b6e653"
+        ],
+        [
+          "relationships",
+          "lunar-itinerary:lunar-excursions:VISITS:moon",
+          "a1edf1e29f43b851d465494fc8f40c5472bb964216aa08d6f4b85cc2d58a4dcd"
+        ]
+      ]
+    },
+    "S3": {
+      "state_id": "a4023df969b05fcb2db89afaca465b979722a337e584e917af52f0fb7f13bd17",
+      "parent": "51b228edf552bb6b9d1cd30c82ca8d88d323c46da4907d002f79fc024baec0e2",
+      "ontology_version": "1.1.0",
+      "ontology_revision": "72e2516025d0516f2043304c59ddbe62a405c56830fda8bca1377331e096b565",
+      "content_revision": "8f561fa604e6a17b21e2276b2206ee1ee3bc12da6e99c99c4ceac04ceb722d05",
+      "local_schemas": [
+        [
+          "entities",
+          "Company",
+          "1.0.0"
+        ],
+        [
+          "entities",
+          "Destination",
+          "1.0.0"
+        ],
+        [
+          "entities",
+          "Service",
+          "1.0.0"
+        ],
+        [
+          "entities",
+          "Training",
+          "1.0.0"
+        ],
+        [
+          "relationships",
+          "OFFERS",
+          "1.0.0"
+        ],
+        [
+          "relationships",
+          "REQUIRES",
+          "1.0.0"
+        ],
+        [
+          "relationships",
+          "VISITS",
+          "1.0.0"
+        ]
+      ],
+      "members": [
+        [
+          "entities",
+          "galaxium",
+          "49ab2a35120b182384ffa9dee03f587c3b47bb23d17abea9d0a8414921ae5730"
+        ],
+        [
+          "entities",
+          "lunar-excursions",
+          "5a3d5ff2df5099834e89a45bfdb8590a8499d88273e14a4cbe14cbca90f1aafd"
+        ],
+        [
+          "entities",
+          "lunar-photography-tours",
+          "25050f6e7c661713704115377def33ebd1a90e552f1598548ffe12f08294d7fd"
+        ],
+        [
+          "entities",
+          "lunar-surface-safety",
+          "25ded0fba7c94feabb66aa44ab333de201dabcc6fba744f7e80e2e2d284b83b8"
+        ],
+        [
+          "entities",
+          "moon",
+          "34b6699095a2ec70a14cbd354d74afa1f187917b5c871d2ce0ada1f29089a59e"
+        ],
+        [
+          "entities",
+          "orbital-flights",
+          "2b0e247347d1c302ef04f3a80610a94f0f52b9661b5643e0d3ff84a9eb2eff98"
+        ],
+        [
+          "entities",
+          "space-hotel-stays",
+          "15333b409523dd576925d98c0dde75e93f3ca0a66df72e6aad376222d40014e6"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:lunar-excursions",
+          "db324bb4fe265674dc32dc309bcd0c5cef1031a4990f0e239bb1b5722832f85f"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:lunar-photography-tours",
+          "64b3d5ab08e5fac20e2aabc7756fe628ed9d7ff0be0c85f6eea2f0bc933d1784"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:orbital-flights",
+          "de372770dcaf58f80cd7a5440e44b21b7cd2cdf44a3984e70966c68b6439131f"
+        ],
+        [
+          "relationships",
+          "company-overview:galaxium:OFFERS:space-hotel-stays",
+          "4a216c46ca4cbac12d31484d70a12e19ece373e265b9d45eeca9b45665b6e653"
+        ],
+        [
+          "relationships",
+          "lunar-itinerary:lunar-excursions:VISITS:moon",
+          "a1edf1e29f43b851d465494fc8f40c5472bb964216aa08d6f4b85cc2d58a4dcd"
+        ],
+        [
+          "relationships",
+          "lunar-training-policy:lunar-excursions:REQUIRES:lunar-surface-safety",
+          "eb4d8cce2039a553831d6e6491ab886c82f9318d3d2416f7414a197a39fad012"
+        ]
+      ]
+    }
+  },
+  "human_review": "pending"
+}

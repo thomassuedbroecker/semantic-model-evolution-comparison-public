@@ -1,0 +1,33 @@
+Semantic model evolution comparison
+
+Project material is offered under Apache-2.0 except where separately identified.
+The project license was selected during implementation in response to the project
+owner's request for open-source licensing. It does not replace
+third-party rights, notices or separately licensed runtime software.
+
+This project adapts ontology and curated fixture material from:
+Fully local Galaxium Travels GraphRAG
+Copyright 2026 Thomas Suedbroecker and contributors
+
+The complete original upstream NOTICE is preserved at
+third_party/graphrag-ontology-evolution-example/NOTICE.
+Its Apache-2.0 license is preserved beside it as LICENSE.
+See docs/licenses.md for source paths, revision, modifications and scope.
+
+During development, the coding assistants followed machine-level review/SDD
+instructions adapted from
+thomassuedbroecker/review_and_sdd_custom_ibm_bob_configuration_template
+at c49e22c2d95efa4f26deddf1c4b7c1163f2a3318, licensed under Apache-2.0.
+That text is not part of this repository; AGENTS.md holds only
+project-specific instructions.
+
+Runtime dependencies retain their own licenses and notices at:
+third_party/neo4j-6.4.0/ (Apache-2.0 AND Python-2.0)
+third_party/pytz-2026.6/ (MIT)
+third_party/neo4j-5.26.0-community/ (GPL-3.0 server and bundled component notices)
+third_party/pymongo-4.20.2/ (Apache-2.0)
+third_party/dnspython-2.9.2/ (ISC)
+third_party/mongodb-8.0.17/ (SSPL-1.0 server license, copyright and upstream third-party index)
+third_party/mongo-express-1.0.2/ (MIT; optional read-only MongoDB browser UI image)
+Server, UI and driver binaries remain separately installed runtime dependencies.
+MongoDB server SSPL terms remain separate from this project's Apache-2.0 license.

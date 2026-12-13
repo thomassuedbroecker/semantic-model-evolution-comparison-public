@@ -1,0 +1,113 @@
+{
+  "python": "3.14.2",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "packages": [
+    {
+      "name": "neo4j",
+      "version": "6.4.0",
+      "license": "Apache-2.0 AND Python-2.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "pytz",
+        "numpy<3.0.0,>=1.21.2; extra == \"numpy\"",
+        "pandas[timezone]<4.0.0,>=1.1.0; extra == \"pandas\"",
+        "numpy<3.0.0,>=1.21.2; extra == \"pandas\"",
+        "pyarrow<26.0.0,>=6.0.0; extra == \"pyarrow\"",
+        "aiohttp[speedups]<4.0.0,>=3.12.15; extra == \"http\"",
+        "urllib3<3.0.0,>=2.0.0; extra == \"http\""
+      ],
+      "sources": [
+        "https://pypi.org/project/neo4j/6.4.0/",
+        "https://neo4j.com/docs/api/python-driver/current/",
+        "https://neo4j.com/docs/python-manual/current/install/"
+      ],
+      "notices": [
+        {
+          "installed_source": "neo4j-6.4.0.dist-info/licenses/LICENSE.APACHE2.txt",
+          "retained_path": "third_party/neo4j-6.4.0/LICENSE.APACHE2.txt",
+          "sha256": "aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe",
+          "modifications": "none"
+        },
+        {
+          "installed_source": "neo4j-6.4.0.dist-info/licenses/LICENSE.PYTHON.txt",
+          "retained_path": "third_party/neo4j-6.4.0/LICENSE.PYTHON.txt",
+          "sha256": "446c521e1564fd762c7c519ef2e771b3d67c78a32d3c7adf4ddf4501eed11610",
+          "modifications": "none"
+        },
+        {
+          "installed_source": "neo4j-6.4.0.dist-info/licenses/LICENSE.txt",
+          "retained_path": "third_party/neo4j-6.4.0/LICENSE.txt",
+          "sha256": "b5af49080affa3f5cbf3ff6ba560f59f3fbc3a00544cc270ab216a5e0e114f5b",
+          "modifications": "none"
+        },
+        {
+          "installed_source": "neo4j-6.4.0.dist-info/licenses/NOTICE.txt",
+          "retained_path": "third_party/neo4j-6.4.0/NOTICE.txt",
+          "sha256": "8330e453a9d045a51366d2b8822f96e8e4f3ed5305276b004c3062ffbccdcf00",
+          "modifications": "none"
+        }
+      ]
+    },
+    {
+      "name": "pytz",
+      "version": "2026.6",
+      "license": "MIT",
+      "requires_python": null,
+      "requires_dist": null,
+      "sources": [
+        "https://pypi.org/project/pytz/2026.6/"
+      ],
+      "notices": [
+        {
+          "installed_source": "pytz-2026.6.dist-info/LICENSE.txt",
+          "retained_path": "third_party/pytz-2026.6/LICENSE.txt",
+          "sha256": "be8b1a37ebe26c592a90f6c0eb33103a7f383ce2f4d7498c0af9a526990a07b8",
+          "modifications": "none"
+        }
+      ]
+    }
+  ],
+  "docker": "29.9.2",
+  "compose": "Docker Compose version v5.7.0",
+  "server": [
+    {
+      "name": "Neo4j Kernel",
+      "versions": [
+        "5.26.0"
+      ],
+      "edition": "community"
+    }
+  ],
+  "image": "neo4j:5.26.0-community",
+  "repo_digests": [
+    "neo4j@sha256:5a015e53de1895e7eee1574ae0325cf8c4b89587222778108c594bdd45a474b5"
+  ],
+  "bundled_java": "Temurin OpenJDK 17.0.13+11",
+  "server_sources": [
+    "https://neo4j.com/docs/operations-manual/current/docker/introduction/",
+    "https://raw.githubusercontent.com/neo4j/neo4j/5.26.0/LICENSE.txt",
+    "https://neo4j.com/deployment-center/"
+  ],
+  "server_notice_source": "Pinned image /var/lib/neo4j/{LICENSE.txt,LICENSES.txt,NOTICE.txt}; docker run --rm --entrypoint cat; unchanged copies",
+  "server_notices": [
+    {
+      "path": "third_party/neo4j-5.26.0-community/LICENSE.txt",
+      "sha256": "a27565f141354ee9f8ece5c579f35706ef560353a95103b1ec33dd03cffd90ea"
+    },
+    {
+      "path": "third_party/neo4j-5.26.0-community/LICENSES.txt",
+      "sha256": "b96887c9482e8cf9d300444555fc0a88c8a006c277018e078b35846040661cee"
+    },
+    {
+      "path": "third_party/neo4j-5.26.0-community/NOTICE.txt",
+      "sha256": "33927821d1949b7862f71cddcb4736d74428648522f21aec16168353339274e6"
+    }
+  ],
+  "mongodb": "server/image/driver compatibility and licenses unresolved until prompt 02",
+  "human_review": "pending",
+  "evidence_limits": [
+    "No complete image/OS SBOM or security scan",
+    "Python packages installed separately; no server/driver binaries vendored",
+    "Compatibility sources inspected on this date; versions independently observed in passing run"
+  ]
+}

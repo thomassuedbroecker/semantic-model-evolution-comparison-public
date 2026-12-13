@@ -1,0 +1,26 @@
+{
+  "company_services": [
+    {
+      "id": "lunar-excursions",
+      "name": "Lunar Excursions"
+    },
+    {
+      "id": "lunar-photography-tours",
+      "name": "Lunar Photography Tours"
+    },
+    {
+      "id": "orbital-flights",
+      "name": "Orbital Flights"
+    },
+    {
+      "id": "space-hotel-stays",
+      "name": "Space Hotel Stays"
+    }
+  ],
+  "company_destinations": [
+    {
+      "id": "moon",
+      "name": "Moon"
+    }
+  ]
+}

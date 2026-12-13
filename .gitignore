@@ -1,0 +1,35 @@
+# Local Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+# Credentials and machine-specific runtime settings
+.env
+.env.*
+!.env.example
+code/automations/.runtime/
+# Local coding-assistant permissions
+.claude/settings.json
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+# Keep fixtures, notices, provenance and data/evaluation/result evidence trackable.
+
+# Generated machine-local modernization hooks
+.github/modernize/.runtime/
+
+# Local lab outputs (reader-learning, reader-lab0, reader-regression,
+# reader-learning-auto) and the local .env password check
+data/evaluation/result/reader-*/
+data/evaluation/result/env-passwords01/
+images/X1-problem.jpg
+images/X2-problem.jpg
+images/X3-problem.jpg
