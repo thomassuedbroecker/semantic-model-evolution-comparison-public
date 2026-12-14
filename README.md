@@ -131,7 +131,9 @@ The same five links connect the current state, its parent, its ontology and its
 records in both stores. MongoDB keeps every link as an ID value in a field. Neo4j
 stores links 2 to 5 as real edges, and its entity nodes and fact edges carry the
 ontology's names: `:Entity:Destination {name: "Moon"}`, `-[:VISITS]->`. The numbers
-match across both diagrams.
+match across both diagrams. Neo4j also links a state to its sources (`HAS_SOURCE`)
+and a source to the entities it owns (`MENTIONS`); MongoDB keeps both as values, in
+`states.sources` and inside each revision's `json`.
 
 <table>
 <tr>
@@ -164,15 +166,19 @@ erDiagram
     }
     revisions_entity {
         string _id PK
+        string kind "entities"
         string logical "moon"
     }
     revisions_relationship {
         string _id PK
+        string kind "relationships"
         string type "VISITS"
         string source FK
         string target FK
     }
 ```
+
+*Both `revisions_*` boxes are the one `revisions` collection, split by `kind`.*
 
 </td>
 <td valign="top">
@@ -183,8 +189,9 @@ erDiagram
     State |o--o| State : "3 PREVIOUS edge"
     State }o--|| Ontology : "2 USES edge"
     State }|--|{ Entity : "4 MEMBER edges"
+    State }|--|{ Source : "HAS_SOURCE edges"
     Source }|--|{ Entity : "MENTIONS edges"
-    Entity }o--o{ Entity : "5 VISITS edge"
+    Entity }o--o{ Entity : "5 typed fact edge"
 
     Active {
         string state FK
@@ -206,6 +213,8 @@ erDiagram
     }
 ```
 
+*The typed fact edge is `OFFERS`, `VISITS`, `REQUIRES` or `TRAVELS_TO`.*
+
 </td>
 </tr>
 </table>
@@ -223,10 +232,10 @@ MongoDB 8.0, the pinned server versions):
 
 | Element in the diagrams | MongoDB | Neo4j |
 | --- | --- | --- |
-| Record (`states`, `revisions_*` / `State`, `Entity`, `Source`) | [Documents](https://www.mongodb.com/docs/v8.0/core/document/) in [collections](https://www.mongodb.com/docs/v8.0/core/databases-and-collections/) | [Nodes with labels and properties](https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/) |
+| Record (`states`, `revisions` / `State`, `Entity`, `Source`) | [Documents](https://www.mongodb.com/docs/v8.0/core/document/) in [collections](https://www.mongodb.com/docs/v8.0/core/databases-and-collections/) | [Nodes with labels and properties](https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/) |
 | Primary key (PK) | [`_id` field](https://www.mongodb.com/docs/v8.0/core/document/#the-_id-field), plus [unique indexes](https://www.mongodb.com/docs/v8.0/core/index-unique/) | [Property uniqueness constraints](https://neo4j.com/docs/cypher-manual/5/constraints/) |
 | Link held as an ID value (FK; link 1 and MongoDB 2 to 5) | [Document references](https://www.mongodb.com/docs/v8.0/tutorial/model-referenced-one-to-many-relationships-between-documents/) | A plain [property](https://neo4j.com/docs/cypher-manual/5/values-and-types/property-structural-constructed/) |
-| Stored edge (`USES`, `PREVIOUS`, `MEMBER`, `MENTIONS`, `VISITS` …; Neo4j links 2 to 5) | — | [Relationships](https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/#graphdb-relationship), written with [`CREATE`](https://neo4j.com/docs/cypher-manual/5/clauses/create/) |
+| Stored edge (`USES`, `PREVIOUS`, `MEMBER`, `HAS_SOURCE`, `MENTIONS`, `VISITS` …; Neo4j links 2 to 5) | — | [Relationships](https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/#graphdb-relationship), written with [`CREATE`](https://neo4j.com/docs/cypher-manual/5/clauses/create/) |
 | Following a link at query time | [`$lookup`](https://www.mongodb.com/docs/v8.0/reference/operator/aggregation/lookup/) and [`$unwind`](https://www.mongodb.com/docs/v8.0/reference/operator/aggregation/unwind/) | [Fixed-length patterns](https://neo4j.com/docs/cypher-manual/5/patterns/fixed-length-paths/) over typed relationships |
 | Field shape | [`$jsonSchema` validation](https://www.mongodb.com/docs/v8.0/core/schema-validation/specify-json-schema/) | None in Community; [type and existence constraints are Enterprise](https://neo4j.com/docs/cypher-manual/5/constraints/) |
 | Atomic commit | [Transactions](https://www.mongodb.com/docs/v8.0/core/transactions/) on a [replica set](https://www.mongodb.com/docs/v8.0/replication/) | [Driver transactions](https://neo4j.com/docs/python-manual/current/transactions/) |
