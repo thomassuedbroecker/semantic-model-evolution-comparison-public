@@ -87,9 +87,12 @@ queries, not a number you assign.
 
 ### 5. History is membership, not timestamps
 
-**Observed:** records are immutable revisions. Each state stores its complete member
-list (Neo4j `MEMBER` edges, MongoDB `members` array), so an unchanged record is
-reused, not copied, and replaying an identical step creates no new state.
+**Observed:** records are immutable revisions. Each state records its complete
+membership: in MongoDB a `members` array, in Neo4j `MEMBER` edges to its entity
+nodes plus a state tag on each of its fact relationships. Unchanged entities, and in
+MongoDB all unchanged revisions, are reused rather than copied; Neo4j writes each
+state's facts as that state's own relationships, so older states are never touched.
+Replaying an identical step creates no new state.
 **Why it matters:** “everything stored before date X” mixes in superseded and
 rejected records; explicit membership reconstructs a state exactly.
 **Try it:** [Lab 1](labs/01-content-evolution.md) (replay) and
@@ -183,7 +186,8 @@ generic revision node with its content in a JSON string, connected by untyped
 yet Neo4j Browser showed nodes captioned `entities` and `relationships` instead of
 the catalogue, and the data could not be filtered, indexed or shown by `name`. The
 current typed design (entity types as labels, relationship types as Neo4j
-relationship types, native properties, sources linked by `MENTIONS`) passed the
+relationship types, native properties, states linked to their sources by `HAS_SOURCE` and sources to
+their entities by `MENTIONS`) passed the
 same checks with identical states, exports and query rows in the
 [`graph-model01` run](../data/evaluation/README.md#typed-neo4j-model-graph-model01).
 **Why it matters:** acceptance tests on exports and answers say *what* a store
@@ -195,12 +199,15 @@ S0 in Neo4j Browser.
 
 ## Lab by lab
 
-What each lab showed in the recorded `final01` run, with the same result on both stores:
+What each lab showed, with the same result on both stores. The results come from the
+recorded [`final01` run](../data/evaluation/README.md#full-regression-final01); the
+Neo4j column describes the current typed model, which reproduced them in the
+[`graph-model01` run](../data/evaluation/README.md#typed-neo4j-model-graph-model01):
 
 | Lab | Neo4j | MongoDB | Shared lesson |
 | --- | --- | --- | --- |
 | [0](labs/00-ontology-representation.md) | Typed graph (`:Company`, `:Service`, `:Destination`; `OFFERS`, `VISITS`); a two-hop typed path returns Moon | Revision documents; a two-hop aggregation returns Moon | One ontology fits two very different layouts; neither database enforces it, the application's validation does |
-| [1](labs/01-content-evolution.md) | Adds two revisions; S0 stays readable | Adds the same revisions and a new member list | New data needs no ontology change; old states stay readable only because revisions are immutable and each state lists all its members |
+| [1](labs/01-content-evolution.md) | Adds two revisions, plus S1's own fact relationships (four repeat S0's facts); S0 stays readable | Adds the same two revisions and a new member list | New data needs no ontology change; old states stay readable only because revisions are immutable and each state lists all its members |
 | [2](labs/02-ontology-patch.md) | S2 uses ontology 1.0.1 with S1's revisions | Same | A new state does not imply new content; no native constraint can judge whether new wording is compatible |
 | [3](labs/03-minor-ontology-change.md) | Training and REQUIRES answer Lunar Surface Safety | Same | New vocabulary can be added without rewriting old states; each new structure starts its own local schema version |
 | [4](labs/04-major-ontology-change.md) | New `TRAVELS_TO` relationship for S4; the `VISITS` relationship stays in S3 | New fact revision in S4's members | A breaking change needs read-only impact, an exact review and one atomic commit per store; nothing is atomic across both stores |
@@ -229,7 +236,7 @@ What each lab showed in the recorded `final01` run, with the same result on both
 | --- | --- | --- |
 | Shape of the model | Typed entity nodes and typed, state-specific fact relationships with native properties | Revision documents plus a member array per state |
 | Asking a two-hop question | One typed path pattern | One `$lookup` pair per hop |
-| Transactions | Native transactions with a singleton lock | Requires a replica set, even with a single node |
+| Transactions | Driver transaction; incrementing `Active.lock` serializes writers | Replica-set transaction, even with a single node; incrementing `active.lock` makes concurrent writers conflict and retry |
 | Native enforcement | Uniqueness constraints | Uniqueness plus strict shape validators |
 | Looking at the data | Neo4j Browser shows the catalogue graph with names and relationship types | Documents with type, name and endpoints as fields; content in a JSON string |
 | History cost (source inspection) | Repeats membership and per-state edges | Repeats member arrays and resolves joins |
