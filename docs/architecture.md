@@ -104,7 +104,7 @@ Content and state IDs for each state are listed under
 | Local settings | Passwords and MongoDB user from `code/automations/.env`; digest-pinned image references from `compose.yaml` | [local_env.py](../code/applications/common/local_env.py) |
 | Neo4j adapter | Typed property graph (labels per entity type, relationship types per fact type), state-scoped Cypher, locked transactions | [neo4j/adapter.py](../code/applications/neo4j/adapter.py) |
 | MongoDB adapter | Revision documents, member-restricted aggregation, replica-set transactions | [mongodb/adapter.py](../code/applications/mongodb/adapter.py) |
-| Learning runner | Step through the labs: start, commit, inspect, plan, restart, stop | [learning-runner.py](../code/automations/learning-runner.py) |
+| Learning runner | Step through the labs: start, commit, inspect, plan, accept-s0, restart, stop | [learning-runner.py](../code/automations/learning-runner.py) |
 | Regression | Full S0–S4 run, restart, rejection probes, comparison | [run-regression.py](../code/automations/run-regression.py) |
 | Regression report | Read-only report of a run folder: steps, checks per store, comparison per state, verdict | [summarize-regression.py](../code/automations/summarize-regression.py) |
 | Fixtures and oracles | Ontologies 1.0.0–2.0.0, states S0–S4, query catalog, expected outputs | [data/](../data/README.md) |
@@ -124,16 +124,19 @@ flowchart TD
     S -->|PREVIOUS| S3["State S3"]
     S -->|MEMBER| R1["Entity:Service<br/>name: Lunar Excursions"]
     S -->|MEMBER| R2["Entity:Destination<br/>name: Moon"]
-    SRC["Source lunar-itinerary"] -->|MENTIONS| R1
+    S -->|HAS_SOURCE| SRC["Source lunar-itinerary"]
+    SRC -->|MENTIONS| R1
     SRC -->|MENTIONS| R2
     R1 -->|"TRAVELS_TO<br/>confirmed: true, _state: S4"| R2
 ```
 
-*Simplified: one state and two members. Entities are nodes labelled with their
-ontology type and carry their properties natively; facts are relationships typed
-with their ontology relationship type. Every state has its own fact relationships,
-so a traversal filtered by `_state` sees only that state's facts. The singleton
-`Active` node stores the live state ID as a property. See [Runtime](#runtime).*
+*Simplified: one state, one of its sources and two members. Entities are nodes
+labelled with their ontology type and carry their properties natively; facts are
+relationships typed with their ontology relationship type. Each state links to its
+sources with `HAS_SOURCE`; a source owns entities through `MENTIONS`. Every state
+has its own fact relationships, so a traversal filtered by `_state` sees only that
+state's facts. The singleton `Active` node stores the live state ID as a property.
+See [Runtime](#runtime).*
 
 **MongoDB: revision documents and member lists.**
 
@@ -148,7 +151,7 @@ flowchart TD
 selected state's `members` array, followed by a second `$lookup` for the endpoint
 entity. See [Runtime](#runtime).*
 
-#### The example edge in the input file
+### The example edge in the input file
 
 The extracts in this page follow **one edge**, *Lunar Excursions VISITS Moon* in
 S0. In [data/states/S0.json](../data/states/S0.json) the edge and its two nodes are:
@@ -255,8 +258,9 @@ flowchart TD
     subgraph COMMON["Shared model: code/applications/common/"]
         MOD["model.py<br/>validate, Snapshot,<br/>Manifest, plan_change"]
         QRY["queries.py<br/>resolve_query"]
-        ADP["adapter.py<br/>StaleParent, UnknownState"]
+        ADP["adapter.py<br/>StaleParent, UnknownState,<br/>ReviewedMigration"]
         MIG["migration.py and<br/>migration_application.py"]
+        ENV["local_env.py<br/>passwords, MongoDB user"]
     end
     subgraph RT["Runtime"]
         PYM["pymongo 4.20.2<br/>requirements-mongodb.txt"]
@@ -270,6 +274,7 @@ flowchart TD
     RUN -->|"Snapshot.build"| MOD
     RUN -->|"creates"| MA
     RUN -->|"creates"| NA
+    RUN -->|"credentials"| ENV
     NA --> MOD
     NA --> QRY
     NA --> ADP
@@ -281,6 +286,7 @@ flowchart TD
     MA --> ADP
     MA -.->|"major change only"| MIG
     MIG --> MOD
+    MIG --> ADP
     ADP --> MOD
     QRY -->|"reads"| QJ
     MA --> PYM
@@ -293,65 +299,79 @@ imports: it is the root of the dependency tree, and neither adapter reaches the
 data files directly. Everything under `common/` and `data/` is shared, so both
 stores apply the same ontology in the same code.*
 
-Two groups of files sit around this core: the container files that start MongoDB
-and its browser UI, and the test modules that drive the adapter.
+Two groups of files sit around this core: the container files that start both
+databases and the MongoDB browser UI, and the test modules that drive the adapters.
 
-**How the containers start.** Each runner calls a shell script, and each script
-starts one Compose file.
+**How the containers start.** The runners reach the containers only through two
+shell scripts, and each script starts one Compose file. Edge labels are the
+commands each script receives.
 
 ```mermaid
 flowchart TB
-    accTitle: Container start-up for MongoDB
-    accDescr: The learning runner calls containers.sh, which starts the MongoDB container from compose.yaml. The learning runner and the regression runner both call mongo-ui.sh, which starts the read-only mongo-express UI from compose.mongo-ui.yaml.
+    accTitle: Container start-up for both databases
+    accDescr: The learning runner calls containers.sh with up, restart or stop, and mongo-ui.sh with up or down. The regression runner starts the databases through test-parity.sh and check_parity.py, which call containers.sh with up and restart, and then calls mongo-ui.sh with up. containers.sh starts Neo4j and MongoDB from compose.yaml; mongo-ui.sh starts the read-only mongo-express UI from compose.mongo-ui.yaml.
 
     LRUN["learning-runner.py<br/>Labs 0–5"]
     RREG["run-regression.py<br/>Lab 6"]
+    TPAR["test-parity.sh<br/>check_parity.py"]
     CSH["containers.sh"]
     UISH["mongo-ui.sh"]
-    CYML["compose.yaml<br/>MongoDB container"]
+    CYML["compose.yaml<br/>Neo4j and MongoDB"]
     UIYML["compose.mongo-ui.yaml<br/>mongo-express UI"]
 
-    LRUN -->|"start, restart"| CSH
-    LRUN -->|"start, restart, stop"| UISH
-    RREG -->|"start"| UISH
+    LRUN -->|"up, restart, stop"| CSH
+    LRUN -->|"up, down"| UISH
+    RREG -->|"backends step"| TPAR
+    TPAR -->|"up, restart"| CSH
+    RREG -->|"up"| UISH
     CSH --> CYML
     UISH --> UIYML
 ```
 
-Inside `compose.yaml`, [mongo-entrypoint.sh](../code/automations/mongo-entrypoint.sh)
+Every runner calls `containers.sh` in `parity` mode, which enables the `mongodb`
+Compose profile, so both databases start; the default `local` mode starts Neo4j
+only ([containers.sh](../code/automations/containers.sh)). The learning runner's
+`start` action sends `up`. Inside `compose.yaml`, [mongo-entrypoint.sh](../code/automations/mongo-entrypoint.sh)
 starts `mongod` as replica set `rs0`, and the healthcheck
 [mongo-health.js](../code/automations/mongo-health.js) initiates that replica set.
 The mongo-express UI (version 1.0.2, read-only) joins the network of the same
 instance; `run-regression.py` starts it only after both backends are up.
 
-**How the tests reach the adapter.** Read top to bottom: entry points at the top,
-the adapter they all end in at the bottom.
+**How the tests reach the adapters.** Read top to bottom: entry points at the top,
+the adapters they all end in at the bottom.
 
 ```mermaid
 flowchart TB
-    accTitle: Test modules and the MongoDB adapter
-    accDescr: The learning runner's accept-s0 action runs lab0_acceptance, which also runs native_acceptance. check_parity runs baseline_acceptance. All of them call methods on the MongoDBAdapter.
+    accTitle: Test modules and the adapters
+    accDescr: The learning runner's accept-s0 action runs lab0_acceptance, which also runs native_acceptance. check_parity always runs baseline_acceptance and, depending on its options, evolution_acceptance, planning_acceptance and migration_acceptance. audit-regression runs native_acceptance. The entry points create both adapters, and every test module calls methods on the adapter it receives, Neo4jAdapter or MongoDBAdapter.
 
     subgraph ENTRYPTS["Entry points"]
         LRUN2["learning-runner.py<br/>accept-s0"]
         PARITY["tests/check_parity.py"]
+        AUDIT["audit-regression.py"]
     end
     subgraph SUITES["Test modules: code/tests/"]
-        LAB0["lab0_acceptance.py"] -->|"runs"| NATIVE["native_acceptance.py"]
+        LAB0["lab0_acceptance.py"]
+        NATIVE["native_acceptance.py"]
         BASE["baseline_acceptance.py"]
+        OPT["evolution_acceptance.py<br/>planning_acceptance.py<br/>migration_acceptance.py"]
     end
-    MADAPT["mongodb/adapter.py<br/>MongoDBAdapter"]
+    ADAPTS["neo4j/adapter.py, mongodb/adapter.py<br/>Neo4jAdapter, MongoDBAdapter"]
 
     LRUN2 -->|"runs"| LAB0
+    LAB0 -->|"runs"| NATIVE
+    AUDIT -->|"runs"| NATIVE
     PARITY -->|"runs"| BASE
-    LAB0 -->|"calls"| MADAPT
-    NATIVE -->|"calls"| MADAPT
-    BASE -->|"calls"| MADAPT
-    PARITY -->|"creates"| MADAPT
+    PARITY -->|"runs, per option"| OPT
+    ENTRYPTS -->|"create"| ADAPTS
+    SUITES -->|"call"| ADAPTS
 ```
 
 *Test modules receive an adapter instance and call its methods; only
-`check_parity.py` and the automations import `MongoDBAdapter` directly. The
+`check_parity.py` and the automations import the adapter classes directly.
+The optional suites follow `check_parity.py`'s options: `--evolution`,
+`--planning`, `--migration-synthetic`, or `--regression`, which adds planning and
+migration (as in Lab 6). The
 learning runner (Labs 0–5) and the regression runner (Lab 6) start the mongo-express
 UI with their instance, so it is available in every lab; the learning runner's `stop`
 removes it. It only reads the MongoDB of the running instance and no test depends on it.*
@@ -505,6 +525,7 @@ erDiagram
         array members FK "revision hashes"
         string manifest
         string sources
+        string compatibility "report JSON or null"
     }
     ontologies {
         string _id PK "version, e.g. 1.0.0"
@@ -686,8 +707,8 @@ graph database would otherwise provide. This project splits that work as follows
 | Change planning and no-op detection | `ChangePlan`, `plan_change()` | [model.py](../code/applications/common/model.py) |
 | Compatible ontology evolution | `compatibility_report()`, `patch_report()` | [model.py](../code/applications/common/model.py) |
 | Allowed traversals | `resolve_query()`, query catalog | [queries.py](../code/applications/common/queries.py), [queries.json](../data/queries.json) |
-| Breaking changes | `impact()`, `plan_migration()`, `ReviewedMigration`, `prepare_application()` | [migration.py](../code/applications/common/migration.py), [migration_application.py](../code/applications/common/migration_application.py) |
-| Store contract and errors | `Adapter` protocol, `StaleParent`, `UnknownState` | [adapter.py](../code/applications/common/adapter.py) |
+| Breaking changes | `impact()`, `plan_migration()`, `verify_request()`, `prepare_application()` | [migration.py](../code/applications/common/migration.py), [migration_application.py](../code/applications/common/migration_application.py) |
+| Store contract and errors | `Adapter` protocol, `StaleParent`, `UnknownState`, `ReviewedMigration` (the reviewed request that `migrate()` accepts) | [adapter.py](../code/applications/common/adapter.py) |
 | Documents, transactions and traversal | `MongoDBAdapter`: `initialize()` (validators, indexes), `commit()`, `_snapshot()`, `query()` | [mongodb/adapter.py](../code/applications/mongodb/adapter.py) |
 
 The MongoDB-specific part is small, because the shared models do the semantic
@@ -775,13 +796,17 @@ erDiagram
     Active {
         string id PK "always active"
         string state FK "live state"
+        int lock "write counter"
     }
     State {
         string id PK "state hash"
         string parent FK "previous state, absent for S0"
+        string manifest
+        string compatibility "report JSON or null"
     }
     Ontology {
         string version PK "e.g. 1.0.0"
+        string revision "definition hash"
         string json "types and rules"
     }
     Source {
@@ -791,6 +816,7 @@ erDiagram
         string _revision PK "content hash"
         string id "entity ID, e.g. moon"
         string name "native property"
+        array _nulls "explicit nulls, if any"
     }
 ```
 
@@ -1060,16 +1086,20 @@ sequenceDiagram
     U->>U: shared model validates and hashes
     U->>A: commit(plan, parent)
     A->>DB: begin transaction
+    A->>DB: take writer lock (active.lock + 1)
     A->>DB: active = parent?
+    A->>A: rebuild active state, recompute plan
     A->>DB: write all records
     A->>DB: commit
     A-->>U: state ID
 ```
 
-“Write all records” means the ontology, the new revisions, the state with its
-complete membership, and the active pointer, in one transaction. A wrong expected
-parent raises `StaleParent` and nothing is written. Replaying a step whose state
-already exists returns the existing state ID.
+The lock increment on the active pointer serializes writers. The adapter then
+rebuilds the active state from the database and recomputes the plan; a plan that
+differs from the recomputed one is rejected. “Write all records” means the ontology,
+the new revisions, the state with its complete membership, and the active pointer,
+in one transaction. A wrong expected parent raises `StaleParent` and nothing is
+written. Replaying a step whose state already exists returns the existing state ID.
 
 ### Apply a reviewed breaking change (Lab 4)
 
